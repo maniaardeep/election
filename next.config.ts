@@ -1,7 +1,9 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+const nextConfig = {
   productionBrowserSourceMaps: false,
+  output: "standalone",
 };
 
 export default nextConfig;
+
+
+
