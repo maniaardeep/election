@@ -15,7 +15,7 @@ export default function CardLoginPage() {
     <Card className="w-full max-w-md shadow-dropdown">
       <CardHeader className="text-center">
         <AuthBrand className="mx-auto mb-2" />
-        <CardTitle className="text-2xl">Welcome Back</CardTitle>
+        <CardTitle className="text-2xl">Welcome Back11</CardTitle>
         <p className="text-sm text-muted-foreground">Sign in to your account</p>
       </CardHeader>
       <CardContent className="space-y-4">
