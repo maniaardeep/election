@@ -55,7 +55,7 @@ export default function ElectionLoginForm() {
                 />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/10" />
 
-          <div className="absolute bottom-12 left-12 right-12 text-white">
+          {/* <div className="absolute bottom-12 left-12 right-12 text-white">
             <span className="mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-widest backdrop-blur-md">
               SECURE ELECTION MANAGEMENT
             </span>
@@ -68,7 +68,7 @@ export default function ElectionLoginForm() {
               A secure and reliable platform for managing election
               operations, personnel and administrative activities.
             </p>
-          </div>
+          </div> */}
         </section>
 
         {/* RIGHT PANEL */}
