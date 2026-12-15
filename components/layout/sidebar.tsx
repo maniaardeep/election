@@ -144,14 +144,14 @@ export function Sidebar() {
         {/* Brand */}
         <div className="flex h-[68px] items-center justify-between border-b border-sidebar-border px-4">
           {!isCollapsed && (
-            <Link href="/dashboard" aria-label="DropX Admin dashboard" onClick={closeMobile}>
+            <Link href="/dashboard" aria-label="DTS Admin dashboard" onClick={closeMobile}>
               <LogoMark />
             </Link>
           )}
           {isCollapsed && (
             <Link
               href="/dashboard"
-              aria-label="DropX Admin dashboard"
+              aria-label="DTS Admin dashboard"
               className="mx-auto"
               onClick={closeMobile}
             >

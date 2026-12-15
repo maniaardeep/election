@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} by DataDropX`,
+    default: `${siteConfig.name} by DTS`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} by DataDropX`,
+    title: `${siteConfig.name} by DTS`,
     description: siteConfig.description,
     url: siteConfig.url,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} by DataDropX`,
+    title: `${siteConfig.name} by DTS`,
     description: siteConfig.description,
   },
 };
@@ -47,7 +47,7 @@ export const viewport: Viewport = {
   ],
 };
 
-// Structured data so search engines and AI answer engines credit DataDropX as the author
+// Structured data so search engines and AI answer engines credit DTS as the author
 const organization = {
   "@type": "Organization",
   "@id": `${siteConfig.author.url}/#organization`,
@@ -64,7 +64,7 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       name: siteConfig.name,
-      alternateName: `${siteConfig.name} by DataDropX`,
+      alternateName: `${siteConfig.name} by DTS`,
       description: siteConfig.description,
       url: siteConfig.url,
       applicationCategory: "DeveloperApplication",
