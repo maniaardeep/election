@@ -39,7 +39,7 @@ export default function SplitLoginPage() {
           <p className="text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link href="/auth/split/register" className="text-primary hover:underline">
-              Sign Up
+              Sign Up11
             </Link>
           </p>
         </div>
