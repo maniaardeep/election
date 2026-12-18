@@ -83,31 +83,38 @@ export const navigation: NavGroup[] = [
   {
     label: "Dashboard",
     items: [
-      { title: "Default", href: "/dashboard", icon: LayoutDashboard },
-      { title: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
-      { title: "CRM", href: "/dashboard/crm", icon: Users },
-      { title: "E-commerce", href: "/dashboard/ecommerce", icon: ShoppingBag },
-      { title: "LMS", href: "/dashboard/lms", icon: GraduationCap },
-      { title: "Management", href: "/dashboard/management", icon: Briefcase },
-      { title: "SaaS", href: "/dashboard/saas", icon: Cloud },
-      { title: "Support Desk", href: "/dashboard/support-desk", icon: Headphones },
+      { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      // { title: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+      // { title: "CRM", href: "/dashboard/crm", icon: Users },
+      // { title: "E-commerce", href: "/dashboard/ecommerce", icon: ShoppingBag },
+      // { title: "LMS", href: "/dashboard/lms", icon: GraduationCap },
+      // { title: "Management", href: "/dashboard/management", icon: Briefcase },
+      // { title: "SaaS", href: "/dashboard/saas", icon: Cloud },
+      // { title: "Support Desk", href: "/dashboard/support-desk", icon: Headphones },
     ],
   },
   {
     label: "Application",
     items: [
-      { title: "Calendar", href: "/app/calendar", icon: Calendar },
-      { title: "Chat", href: "/app/chat", icon: MessageSquare },
-      {
-        title: "Email",
-        href: "/app/email",
-        icon: Mail,
-        children: [
-          { title: "Inbox", href: "/app/email/inbox" },
-          { title: "Email Detail", href: "/app/email/detail" },
-          { title: "Compose", href: "/app/email/compose" },
-        ],
-      },
+      // { title: "Calendar", href: "/app/calendar", icon: Calendar },
+      // { title: "Chat", href: "/app/chat", icon: MessageSquare },
+      
+        {
+          title: "Client Management",
+          href: "/app/client-management",
+          icon: Mail,
+          children: [
+            { title: "Client List", href: "/app/client-management/clients/list" },
+            { title: "User Type", href: "/app/client-management/user-types" },
+            { title: "User List", href: "/app/client-management/users" },
+            { title: "Role Permission", href: "/app/client-management/role-permissions" },
+            { title: "Secret Key Master", href: "/app/client-management/keys" },
+            { title: "App Master", href: "/app/client-management/apps" },
+            { title: "Application Master", href: "/app/client-management/applications" },
+            { title: "Data Upload Master", href: "/app/client-management/data-uploads" },
+          ],
+        },
+
       {
         title: "Events",
         href: "/app/events",

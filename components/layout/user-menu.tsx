@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 const menuItems = [
   { label: "My Profile", href: "/pages/user/profile", icon: User },
   { label: "Account Settings", href: "/pages/user/settings", icon: Settings },
-  { label: "Lock Screen", href: "/auth/simple/lock-screen", icon: Lock },
+  //{ label: "Lock Screen", href: "/auth/simple/lock-screen", icon: Lock },
 ];
 
 export function UserMenu() {

@@ -1,27 +1,27 @@
 export const siteConfig = {
-  name: "DropX Admin",
+  name: "DTS Admin",
   description:
     "Free Next.js 16 admin dashboard template with 8 dashboards, apps, auth pages, and 100+ UI components. Built with React 19, TypeScript, and Tailwind CSS v4.",
   version: "1.0.1",
-  url: "https://dropx-admin-datadropx.vercel.app",
+  url: "https://zenithtechnologyservices.com/index.php",
   author: {
-    name: "DataDropX",
-    url: "https://datadropx.net",
-    email: "hello@datadropx.net",
+    name: "DTS",
+    url: "https://zenithtechnologyservices.com/index.php",
+    email: "info@zenithtechnologyservices.com",
   },
   developer: {
-    name: "DataDropX",
-    url: "https://datadropx.net",
+    name: "DTS",
+    url: "https://zenithtechnologyservices.com/index.php",
   },
   distributor: {
-    name: "ThemeWagon",
-    url: "https://themewagon.com",
+    name: "DTS",
+    url: "https://zenithtechnologyservices.com/index.php",
   },
 } as const;
 
 // Signed-in demo user shown in the header menu and profile pages
 export const demoUser = {
-  name: "John Doe",
-  email: "john@example.com",
+  name: "Rohit",
+  email: "rohit@zenithtechnologyservices.com",
   role: "Admin",
 } as const;
