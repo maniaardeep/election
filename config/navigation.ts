@@ -106,11 +106,10 @@ export const navigation: NavGroup[] = [
           children: [
             { title: "Client List", href: "/app/client-management/clients/list" },
             { title: "User Type", href: "/app/client-management/user-types" },
-            { title: "User List", href: "/app/client-management/users" },
+            { title: "User List", href: "/app/client-management/device-users" },
             { title: "Role Permission", href: "/app/client-management/role-permissions" },
             { title: "Secret Key Master", href: "/app/client-management/keys" },
-            { title: "App Master", href: "/app/client-management/apps" },
-            { title: "Application Master", href: "/app/client-management/applications" },
+            { title: "Application Master", href: "/app/client-management/application-master" },
             { title: "Data Upload Master", href: "/app/client-management/data-uploads" },
           ],
         },

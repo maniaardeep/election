@@ -96,7 +96,7 @@ const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     }
 
     // Login successful: PHP session cookie is set by the server.
-    router.replace("/app");
+    router.replace("/dashboard");
     router.refresh();
 
   } catch (err) {

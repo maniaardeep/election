@@ -30,10 +30,10 @@ export function LogoMark({ className, showWordmark = true }: LogoMarkProps) {
       </span>
       {showWordmark && (
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-bold leading-none text-foreground">DropX Admin</p>
-          <p className="mt-1 truncate text-2xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="truncate text-[15px] font-bold leading-none text-foreground">DTS Admin</p>
+          {/* <p className="mt-1 truncate text-2xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             by DataDropX
-          </p>
+          </p> */}
         </div>
       )}
     </div>
