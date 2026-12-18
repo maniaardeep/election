@@ -1,3 +1,4 @@
+
 FROM node:24-alpine AS base
 
 # Install dependencies
@@ -19,6 +20,10 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# API URL configuration
+ARG NEXT_PUBLIC_PHP_API_URL
+ENV NEXT_PUBLIC_PHP_API_URL=$NEXT_PUBLIC_PHP_API_URL
 
 RUN npm run build
 
