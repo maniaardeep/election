@@ -162,10 +162,10 @@ export function UserMenu() {
             {user.name}
           </span>
 
-          <span className="mt-0.5 flex items-center gap-1 text-2xs text-muted-foreground">
+          {/* <span className="mt-0.5 flex items-center gap-1 text-2xs text-muted-foreground">
             <ShieldCheck className="h-3 w-3 text-success" />
             {user.role || "User"}
-          </span>
+          </span> */}
         </span>
 
         <ChevronDown
