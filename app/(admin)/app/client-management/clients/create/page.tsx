@@ -21,7 +21,7 @@ const electionTypes = [
   "Vidhan Parishad",
   "Municipal Corporation",
   "Municipal Council",
-  "Nagar Parishad",
+  "Nagar Panchayat",
   "Zilla Parishad",
   "Gram Panchayat",
   "Panchayat Samiti",

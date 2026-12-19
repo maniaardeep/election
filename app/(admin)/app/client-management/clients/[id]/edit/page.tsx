@@ -25,12 +25,14 @@ import {
 
 const API_URL = process.env.NEXT_PUBLIC_PHP_API_URL;
 
+
+
 const ELECTION_TYPES = [
   "Vidhan Sabha",
   "Vidhan Parishad",
   "Municipal Corporation",
   "Municipal Council",
-  "Nagar Parishad",
+  "Nagar Panchayat",
   "Zilla Parishad",
   "Gram Panchayat",
   "Panchayat Samiti",
