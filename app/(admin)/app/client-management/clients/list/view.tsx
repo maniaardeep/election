@@ -186,7 +186,7 @@ export default function ElectionBannersPage() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || "Unable to load election banners."
+          result.message || "Unable to load Clients."
         );
       }
 
@@ -384,8 +384,8 @@ export default function ElectionBannersPage() {
 
       {/* PAGE HEADER */}
       <PageHeader
-        title="Election Banners"
-        description="Manage election banners, candidates, parties and media."
+        title="Clients"
+        description="Manage Clients, candidates, parties and media."
         actions={
           <Link href="/app/client-management/clients/create">
             <Button>
@@ -475,13 +475,13 @@ export default function ElectionBannersPage() {
           {loading ? (
             <div className="flex min-h-56 items-center justify-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="h-5 w-5 animate-spin" />
-              Loading election banners...
+              Loading Clients...
             </div>
           ) : banners.length === 0 ? (
             <EmptyState
               className="m-4"
               icon={<ImageIcon className="h-8 w-8" />}
-              title="No election banners found"
+              title="No Clients found"
               description="Create a new banner or adjust your search and filters."
               action={{
                 label: "Clear filters",

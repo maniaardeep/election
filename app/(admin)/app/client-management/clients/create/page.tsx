@@ -106,7 +106,7 @@ export default function NewProductPage() {
     <div className="space-y-6">
 
       <PageHeader
-        title="Add Election Banner"
+        title="Add Election Client"
         description="Create and manage election banner details, candidates, parties and media."
       />
 

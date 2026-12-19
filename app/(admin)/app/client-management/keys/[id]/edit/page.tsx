@@ -80,7 +80,7 @@ export default function EditKeyPage() {
 
     const [copySuccess, setCopySuccess] = useState(false);
 
-    // Copy License Key
+    // Copy Secret Key
     const copyLicenseKey = async () => {
 
         if (!keyInfo?.key_sec) return;
@@ -96,7 +96,7 @@ export default function EditKeyPage() {
             }, 2000);
 
         } catch {
-            setError("Unable to copy license key.");
+            setError("Unable to copy secret key.");
         }
     };
 
@@ -247,7 +247,7 @@ export default function EditKeyPage() {
                 );
             }
 
-            setSuccess("License key updated successfully.");
+            setSuccess("Secret key updated successfully.");
 
             setTimeout(() => {
                 router.push("/app/client-management/keys");
@@ -284,7 +284,7 @@ export default function EditKeyPage() {
             <div className="space-y-4">
 
                 <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
-                    {error || "License key not found."}
+                    {error || "Secret key not found."}
                 </div>
 
                 <Button
@@ -306,8 +306,8 @@ export default function EditKeyPage() {
 
             {/* PAGE HEADER */}
             <PageHeader
-                title="Edit License Key"
-                description="Update referral code, validity, usage limit and license key status."
+                title="Edit Secret Key"
+                description="Update referral code, validity, usage limit and secret key status."
                 actions={
                     <Button
                         variant="outline"
@@ -387,11 +387,11 @@ export default function EditKeyPage() {
 
                     </div>
 
-                    {/* LICENSE KEY */}
+                    {/* Secret KEY */}
                     <div className="mt-6 border-t pt-5">
 
                         <p className="text-xs text-muted-foreground">
-                            License Key
+                            Secret Key
                         </p>
 
                         <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -433,7 +433,7 @@ export default function EditKeyPage() {
 
                     <div className="mt-4 rounded-lg bg-muted/50 p-3 text-xs text-muted-foreground">
                         Key type, length and prefix are read-only. The original
-                        license key cannot be regenerated from a hash.
+                        secret key cannot be regenerated from a hash.
                     </div>
 
                 </CardContent>
@@ -618,7 +618,7 @@ export default function EditKeyPage() {
                         ) : (
                             <>
                                 <Save className="mr-2 h-4 w-4" />
-                                Update License Key
+                                Update Secret Key
                             </>
                         )}
 

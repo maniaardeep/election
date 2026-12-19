@@ -93,7 +93,7 @@ export default function KeysListPage() {
     const [error, setError] = useState("");
     const [copySuccess, setCopySuccess] = useState<string | null>(null);
 
-    // Copy License Key / Referral Code
+    // Copy secret Key / Referral Code
     const copyText = async (value: string, type: string) => {
         try {
             await navigator.clipboard.writeText(value);
@@ -111,7 +111,7 @@ export default function KeysListPage() {
         }
     };
 
-    // Fetch license keys
+    // Fetch secret keys
     const fetchKeys = useCallback(async (signal?: AbortSignal) => {
 
         if (!API_URL) {
@@ -144,7 +144,7 @@ export default function KeysListPage() {
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Unable to fetch license keys."
+                    result.message || "Unable to fetch secret keys."
                 );
             }
 
@@ -171,7 +171,7 @@ export default function KeysListPage() {
             setError(
                 err instanceof Error
                     ? err.message
-                    : "Unable to fetch license keys."
+                    : "Unable to fetch secret keys."
             );
 
         } finally {
@@ -206,7 +206,7 @@ export default function KeysListPage() {
         setPage(1);
     };
 
-    // Delete license key
+    // Delete secret key
     const deleteKey = async (id: number) => {
 
         if (!API_URL) {
@@ -215,7 +215,7 @@ export default function KeysListPage() {
         }
 
         const confirmed = window.confirm(
-            "Are you sure you want to delete this license key? This action cannot be undone."
+            "Are you sure you want to delete this secret key? This action cannot be undone."
         );
 
         if (!confirmed) return;
@@ -239,7 +239,7 @@ export default function KeysListPage() {
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Unable to delete license key."
+                    result.message || "Unable to delete secret key."
                 );
             }
 
@@ -254,7 +254,7 @@ export default function KeysListPage() {
             setError(
                 err instanceof Error
                     ? err.message
-                    : "Unable to delete license key."
+                    : "Unable to delete secret key."
             );
 
         } finally {
@@ -307,8 +307,8 @@ export default function KeysListPage() {
 
             {/* PAGE HEADER */}
             <PageHeader
-                title="License Key Management"
-                description="Generate, manage and monitor your license keys."
+                title="Secret Key Management"
+                description="Generate, manage and monitor your secret keys."
                 actions={
                     <Link href="/app/client-management/keys/create">
                         <Button>
@@ -406,7 +406,7 @@ export default function KeysListPage() {
 
                         <div className="flex min-h-56 items-center justify-center gap-2 text-sm text-muted-foreground">
                             <Loader2 className="h-5 w-5 animate-spin" />
-                            Loading license keys...
+                            Loading secret keys...
                         </div>
 
                     ) : records.length === 0 ? (
@@ -414,8 +414,8 @@ export default function KeysListPage() {
                         <EmptyState
                             className="m-4"
                             icon={<KeyRound className="h-8 w-8" />}
-                            title="No license keys found"
-                            description="Generate new license keys or adjust your search and filters."
+                            title="No secret keys found"
+                            description="Generate new secret keys or adjust your search and filters."
                             action={{
                                 label: "Clear filters",
                                 onClick: clearFilters,
@@ -436,7 +436,7 @@ export default function KeysListPage() {
                                         </th>
 
                                         <th className="px-4 py-3 text-left font-medium text-muted-foreground">
-                                            License Key
+                                            secret Key
                                         </th>
 
                                         <th className="px-4 py-3 text-left font-medium text-muted-foreground">
@@ -488,7 +488,7 @@ export default function KeysListPage() {
                                                 {(page - 1) * PAGE_SIZE + index + 1}
                                             </td>
 
-                                            {/* LICENSE KEY */}
+                                            {/* secret KEY */}
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-2">
 
@@ -507,10 +507,10 @@ export default function KeysListPage() {
                                                     {item.key_sec && (
                                                         <button
                                                             type="button"
-                                                            title="Copy license key"
-                                                            aria-label="Copy license key"
+                                                            title="Copy secret key"
+                                                            aria-label="Copy secret key"
                                                             onClick={() =>
-                                                                copyText(item.key_sec!, "license key")
+                                                                copyText(item.key_sec!, "secret key")
                                                             }
                                                             className="text-muted-foreground transition hover:text-primary"
                                                         >

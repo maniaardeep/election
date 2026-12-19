@@ -46,7 +46,7 @@ interface CreateResponse {
     };
 }
 
-// Generate a cryptographically random license key.
+// Generate a cryptographically random secret key.
 function generateLicenseKey(
     type: KeyType,
     length: number,
@@ -158,7 +158,7 @@ export default function CreateKeyPage() {
                 );
             }, 2000);
         } catch {
-            setMessage("Unable to copy license key.");
+            setMessage("Unable to copy secret key.");
             setMessageType("error");
         }
     };
@@ -214,7 +214,7 @@ export default function CreateKeyPage() {
             }
 
             if (!form.key_sec) {
-                throw new Error("Please generate a license key first.");
+                throw new Error("Please generate a secret key first.");
             }
 
             const response = await fetch(
@@ -236,13 +236,13 @@ export default function CreateKeyPage() {
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.message || "Unable to generate license keys."
+                    result.message || "Unable to generate Secret keys."
                 );
             }
 
             setGeneratedKeys(result.data?.keys || []);
             setMessage(
-                result.message || "License keys generated successfully."
+                result.message || "secret keys generated successfully."
             );
             setMessageType("success");
 
@@ -283,8 +283,8 @@ export default function CreateKeyPage() {
         <div className="space-y-6">
 
             <PageHeader
-                title="Generate License Keys"
-                description="Create and manage license keys with custom validity, usage limits and key formats."
+                title="Generate Secret Keys"
+                description="Create and manage secret keys with custom validity, usage limits and key formats."
             />
 
             {/* API Response Message */}
@@ -461,10 +461,10 @@ export default function CreateKeyPage() {
                     </CardContent>
                 </Card>
 
-                {/* Live License Key Preview */}
+                {/* Live secret Key Preview */}
                 <Card>
                     <CardHeader>
-                        <CardTitle>Live License Key Preview</CardTitle>
+                        <CardTitle>Live secret Key Preview</CardTitle>
                     </CardHeader>
 
                     <CardContent>
@@ -473,7 +473,7 @@ export default function CreateKeyPage() {
 
                             <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
                                 <KeyRound className="h-4 w-4" />
-                                Actual Generated License Key
+                                Actual Generated secret Key
                                 <Badge variant="success">Live</Badge>
                             </div>
 
@@ -640,7 +640,7 @@ export default function CreateKeyPage() {
                         <div className="flex flex-wrap items-center justify-between gap-3">
 
                             <div>
-                                <CardTitle>Generated License Keys</CardTitle>
+                                <CardTitle>Generated secret Keys</CardTitle>
                                 <p className="mt-1 text-sm text-muted-foreground">
                                     {generatedKeys.length} keys generated successfully.
                                     Save these keys securely.
@@ -669,7 +669,7 @@ export default function CreateKeyPage() {
                                             #
                                         </th>
                                         <th className="px-4 py-3 text-left font-medium text-muted-foreground">
-                                            License Key
+                                            secret Key
                                         </th>
                                         <th className="px-4 py-3 text-left font-medium text-muted-foreground">
                                             Referral Code

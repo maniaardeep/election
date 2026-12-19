@@ -111,19 +111,69 @@ export const navigation: NavGroup[] = [
             { title: "Secret Key Master", href: "/app/client-management/keys" },
             { title: "Application Master", href: "/app/client-management/application-master" },
             { title: "Data Upload Master", href: "/app/client-management/data-uploads" },
+            { title: "QR Code Generator", href: "/app/client-management/qr-code-generator" },
           ],
         },
 
-      // {
-      //   title: "Events",
-      //   href: "/app/events",
-      //   icon: CalendarDays,
-      //   children: [
-      //     { title: "Create an Event", href: "/app/events/create" },
-      //     { title: "Event Detail", href: "/app/events/detail" },
-      //     { title: "Event List", href: "/app/events/list" },
-      //   ],
-      // },
+        {
+          title: "Client Operations",
+          href: "/app/client-operations",
+          icon: BookOpen,
+          children: [
+            { title: "Usage & Limits", href: "/app/client-management/usage-limits" },
+            { title: "API Access Logs", href: "/app/client-management/api-logs" },
+            { title: "Activity Logs", href: "/app/client-management/activity-logs" },
+            { title: "Client Settings", href: "/app/client-management/settings" },
+          ],
+        },
+
+        {
+        title: "Election Management",
+        href: "/app/election-management",
+        icon: ShoppingCart,
+        children: [
+          { title: "Election Master", href: "/app/election-management/elections" },
+          { title: "State & Constituency", href: "/app/election-management/constituencies" },
+          { title: "Assembly & Ward Master", href: "/app/election-management/wards" },
+          { title: "Booth Management", href: "/app/election-management/booths" },
+          { title: "Voter Management", href: "/app/election-management/voters" },
+          { title: "Political Party Master", href: "/app/election-management/parties" },
+          { title: "Candidate Management", href: "/app/election-management/candidates" },
+          { title: "Karyakarta Management", href: "/app/election-management/karyakartas" },
+          { title: "Survey Management", href: "/app/election-management/surveys" },
+          { title: "Election Reports", href: "/app/election-management/reports" },
+          ],
+        },
+
+        {
+          title: "Election Analytics",
+          href: "/app/election-analytics",
+          icon: AlignVerticalJustifyCenter,
+          children: [
+            { title: "Election Dashboard", href: "/app/election-analytics/dashboard" },
+            { title: "Booth Wise Analysis", href: "/app/election-analytics/booth-analysis" },
+            { title: "Constituency Analysis", href: "/app/election-analytics/constituency-analysis" },
+            { title: "Voter Demographics", href: "/app/election-analytics/demographics" },
+            { title: "Survey Analysis", href: "/app/election-analytics/survey-analysis" },
+            { title: "Historical Election Data", href: "/app/election-analytics/history" },
+            { title: "Data Import & Export", href: "/app/election-analytics/import-export" },
+          ],
+        },
+
+        {
+          title: "Communication",
+          href: "/app/communication",
+          icon: MessageSquare,
+          children: [
+            { title: "SMS Management", href: "/app/communication/sms" },
+            { title: "WhatsApp Management", href: "/app/communication/whatsapp" },
+            { title: "Email Management", href: "/app/communication/email" },
+            { title: "Notification Templates", href: "/app/communication/templates" },
+            { title: "Message History", href: "/app/communication/history" },
+          ],
+        },
+
+
       // {
       //   title: "E-commerce",
       //   href: "/app/ecommerce",

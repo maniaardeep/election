@@ -411,7 +411,7 @@ export default function EditElectionBannerPage() {
   if (error && !originalData) {
     return (
       <div className="space-y-4">
-        <PageHeader title="Edit Election Banner" />
+        <PageHeader title="Edit Election Client" />
 
         <Card>
           <CardContent className="space-y-4 p-6">
@@ -438,7 +438,7 @@ export default function EditElectionBannerPage() {
 
       {/* PAGE HEADER */}
       <PageHeader
-        title="Edit Election Banner"
+        title="Edit Election Client"
         description={`Update election banner information. Banner ID: #${id}`}
         actions={
           <Link href="/app/client-management/clients/list">
