@@ -12,7 +12,7 @@ export function LogoMark({ className, showWordmark = true }: LogoMarkProps) {
       {/* Both icons ship in the HTML; the theme class decides which one shows */}
       <span className="relative flex h-9 w-9 shrink-0 items-center justify-center">
         <Image
-          src="/brand/datadropx-icon-color.png"
+          src="/smiti/brand/datadropx-icon-color.png"
           alt=""
           width={36}
           height={33}
@@ -20,7 +20,7 @@ export function LogoMark({ className, showWordmark = true }: LogoMarkProps) {
           className="h-auto w-9 dark:hidden"
         />
         <Image
-          src="/brand/datadropx-icon-white.png"
+          src="/smiti/brand/datadropx-icon-white.png"
           alt=""
           width={36}
           height={33}
