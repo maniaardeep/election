@@ -1,0 +1,657 @@
+{
+  "home_page": {
+    "search_box": {
+      "placeholder": "EPIC / मतदाराचे नाव टाका",
+      "button": "शोधा"
+    },
+    "headline": {
+      "title": "जलद शोध",
+      "sub_title": "मतदार सेवा पहा",
+      "badge": "सर्व पहा"
+    },
+    "voter_search": {
+      "title": "मतदार शोध",
+      "sub_title": "मतदाराची माहिती शोधा",
+      "page": {
+        "appbar_title": "मतदार शोध",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "sr_no_wise": {
+      "title": "अनुक्रमांकानुसार",
+      "sub_title": "अनुक्रमांकाने शोधा",
+      "page": {
+        "appbar_title": "अनुक्रमांकानुसार",
+        "search_placeholder": "अनुक्रमांक टाका",
+        "total_title": "एकूण",
+        "from": "पासून",
+        "to": "पर्यंत",
+        "button": "शोधा",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "alphabetical": {
+      "title": "अ-ब-क-ड नुसार",
+      "sub_title": "अ ते ज्ञ पर्यंत शोधा",
+      "page": {
+        "appbar_title": "अ-ब-क-ड नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "society_wise": {
+      "title": "इमारतीनुसार",
+      "sub_title": "इमारतीने शोधा",
+      "page": {
+        "appbar_title": "इमारतीनुसार",
+        "search_placeholder": "इमारत शोधा",
+        "total_title": "एकूण इमारती",
+        "table": {
+          "society_name": "इमारतीचे नाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "surname_wise": {
+      "title": "आडनावानुसार",
+      "sub_title": "आडनावाने शोधा",
+      "page": {
+        "appbar_title": "आडनावानुसार",
+        "search_placeholder": "आडनाव शोधा",
+        "total_title": "एकूण आडनावे",
+        "table": {
+          "surname": "आडनाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "age_wise": {
+      "title": "वयानुसार",
+      "sub_title": "वयाने शोधा",
+      "page": {
+        "appbar_title": "वयानुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "from_age": "वय पासून",
+        "to_age": "वय पर्यंत",
+        "button": "शोधा",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "voter_slip": {
+      "title": "मतदार स्लिप",
+      "sub_title": "मतदार स्लिप छापा",
+      "page": {
+        "appbar_title": "मतदार स्लिप",
+        "search_placeholder": "स्लिपसाठी मतदार शोधा",
+        "total_title": "एकूण",
+        "print": "छापा",
+        "share": "पाठवा",
+        "download": "डाउनलोड",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "mark_voter": {
+      "title": "मतदार चिन्हांकित करा",
+      "sub_title": "मतदान केले चिन्हांकित करा",
+      "page": {
+        "appbar_title": "मतदार चिन्हांकित करा",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण चिन्हांकित",
+        "marked": "चिन्हांकित",
+        "unmarked": "चिन्हांकित नाही",
+        "button": "झाले",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    }
+  },
+  "navbar": {
+    "home": "मुख्य पृष्ठ",
+    "reports": "अहवाल",
+    "analysis": "विश्लेषण",
+    "activity": "क्रिया पूर्ण",
+    "help": "मदत"
+  },
+  "reports_page": {
+    "appbar_title": "अहवाल",
+    "by_booth_address": {
+      "title": "बूथ पत्त्यानुसार",
+      "page": {
+        "appbar_title": "बूथ पत्त्यानुसार",
+        "search_placeholder": "बूथ शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "booth_name": "बूथचे नाव",
+          "address": "पत्ता",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_alphabetical_list": {
+      "title": "अ-ब-क-ड यादी नुसार",
+      "page": {
+        "appbar_title": "अ-ब-क-ड यादी नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "part_no": "भाग क्र.",
+          "sr_no": "अनुक्रमांक",
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_surname": {
+      "title": "आडनावानुसार",
+      "page": {
+        "appbar_title": "आडनावानुसार",
+        "search_placeholder": "आडनाव शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "surname": "आडनाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_address": {
+      "title": "पत्त्यानुसार",
+      "page": {
+        "appbar_title": "पत्त्यानुसार",
+        "search_placeholder": "पत्ता शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "address": "पत्ता",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_age": {
+      "title": "वयानुसार",
+      "page": {
+        "appbar_title": "वयानुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "from_age": "वय पासून",
+        "to_age": "वय पर्यंत",
+        "table": {
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_village": {
+      "title": "गावानुसार",
+      "page": {
+        "appbar_title": "गावानुसार",
+        "search_placeholder": "गाव शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "village": "गाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_gender": {
+      "title": "लिंगानुसार",
+      "page": {
+        "appbar_title": "लिंगानुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "male": "पुरुष",
+        "female": "महिला",
+        "other": "इतर",
+        "table": {
+          "name": "नाव",
+          "age": "वय",
+          "gender": "लिंग",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_repeated_names": {
+      "title": "पुन्हा आलेली नावे नुसार",
+      "page": {
+        "appbar_title": "पुन्हा आलेली नावे नुसार",
+        "search_placeholder": "नाव शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "name": "नाव",
+          "count": "संख्या",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_colour_code": {
+      "title": "रंग कोड नुसार",
+      "page": {
+        "appbar_title": "रंग कोड नुसार",
+        "search_placeholder": "रंग शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "colour": "रंग",
+          "name": "नाव",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_mobile_no": {
+      "title": "मोबाईल नंबर नुसार",
+      "page": {
+        "appbar_title": "मोबाईल नंबर नुसार",
+        "search_placeholder": "मोबाईल नंबर शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "name": "नाव",
+          "mobile_no": "मोबाईल नंबर",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_voter_slip": {
+      "title": "मतदार स्लिप नुसार",
+      "page": {
+        "appbar_title": "मतदार स्लिप नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "printed": "छापले",
+        "not_printed": "छापले नाही",
+        "table": {
+          "name": "नाव",
+          "sr_no": "अनुक्रमांक",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_language": {
+      "title": "भाषेनुसार",
+      "page": {
+        "appbar_title": "भाषेनुसार",
+        "search_placeholder": "भाषा शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "language": "भाषा",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_education": {
+      "title": "शिक्षणानुसार",
+      "page": {
+        "appbar_title": "शिक्षणानुसार",
+        "search_placeholder": "शिक्षण शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "education": "शिक्षण",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_profession": {
+      "title": "व्यवसायानुसार",
+      "page": {
+        "appbar_title": "व्यवसायानुसार",
+        "search_placeholder": "व्यवसाय शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "profession": "व्यवसाय",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_house_owner": {
+      "title": "घर मालकानुसार",
+      "page": {
+        "appbar_title": "घर मालकानुसार",
+        "search_placeholder": "घर मालक शोधा",
+        "total_title": "एकूण",
+        "table": {
+          "house_no": "घर क्र.",
+          "owner_name": "मालकाचे नाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_marked_voter": {
+      "title": "चिन्हांकित मतदार नुसार",
+      "page": {
+        "appbar_title": "चिन्हांकित मतदार नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण चिन्हांकित",
+        "table": {
+          "name": "नाव",
+          "sr_no": "अनुक्रमांक",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_shifted_voter": {
+      "title": "स्थलांतरित मतदार नुसार",
+      "page": {
+        "appbar_title": "स्थलांतरित मतदार नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण स्थलांतरित",
+        "table": {
+          "name": "नाव",
+          "sr_no": "अनुक्रमांक",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_dead_voter": {
+      "title": "मृत मतदार नुसार",
+      "page": {
+        "appbar_title": "मृत मतदार नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण मृत",
+        "table": {
+          "name": "नाव",
+          "sr_no": "अनुक्रमांक",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_voting_status": {
+      "title": "मतदान स्थिती नुसार",
+      "page": {
+        "appbar_title": "मतदान स्थिती नुसार",
+        "search_placeholder": "मतदार शोधा",
+        "total_title": "एकूण",
+        "voted": "मतदान केले",
+        "not_voted": "मतदान केले नाही",
+        "table": {
+          "name": "नाव",
+          "status": "स्थिती",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "by_work_report": {
+      "title": "काम अहवाल नुसार",
+      "page": {
+        "appbar_title": "काम अहवाल नुसार",
+        "search_placeholder": "काम शोधा",
+        "total_title": "एकूण काम",
+        "table": {
+          "work": "काम",
+          "date": "तारीख",
+          "status": "स्थिती",
+          "not_found": "सापडला नाही"
+        }
+      }
+    }
+  },
+  "analysis_page": {
+    "appbar_title": "विश्लेषण",
+    "total_voter": {
+      "title": "एकूण मतदार",
+      "page": {
+        "appbar_title": "एकूण मतदार",
+        "total_title": "एकूण",
+        "male": "पुरुष",
+        "female": "महिला",
+        "other": "इतर"
+      }
+    },
+    "gender_wise": {
+      "title": "लिंगानुसार",
+      "page": {
+        "appbar_title": "लिंगानुसार विश्लेषण",
+        "male": "पुरुष",
+        "female": "महिला",
+        "other": "इतर"
+      }
+    },
+    "age_group_wise": {
+      "title": "वय गटानुसार",
+      "page": {
+        "appbar_title": "वय गटानुसार",
+        "age_18_25": "18-25",
+        "age_26_40": "26-40",
+        "age_41_60": "41-60",
+        "age_60_plus": "60+"
+      }
+    },
+    "booth_wise": {
+      "title": "बूथ नुसार",
+      "page": {
+        "appbar_title": "बूथ नुसार विश्लेषण",
+        "search_placeholder": "बूथ शोधा",
+        "table": {
+          "booth_name": "बूथचे नाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "society_wise": {
+      "title": "इमारतीनुसार",
+      "page": {
+        "appbar_title": "इमारतीनुसार विश्लेषण",
+        "search_placeholder": "इमारत शोधा",
+        "table": {
+          "society_name": "इमारतीचे नाव",
+          "total_voter": "एकूण मतदार",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "voting_percentage": {
+      "title": "मतदान टक्केवारी",
+      "page": {
+        "appbar_title": "मतदान टक्केवारी",
+        "voted": "मतदान केले",
+        "not_voted": "मतदान केले नाही",
+        "percentage": "टक्केवारी"
+      }
+    },
+    "marked_voter": {
+      "title": "चिन्हांकित मतदार",
+      "page": {
+        "appbar_title": "चिन्हांकित मतदार विश्लेषण",
+        "marked": "चिन्हांकित",
+        "unmarked": "चिन्हांकित नाही"
+      }
+    },
+    "new_voter": {
+      "title": "नवीन मतदार",
+      "page": {
+        "appbar_title": "नवीन मतदार",
+        "total_title": "एकूण नवीन मतदार",
+        "table": {
+          "name": "नाव",
+          "age": "वय",
+          "not_found": "सापडला नाही"
+        }
+      }
+    }
+  },
+  "activity_page": {
+    "appbar_title": "क्रिया पूर्ण",
+    "my_work": {
+      "title": "माझे काम",
+      "page": {
+        "appbar_title": "माझे काम",
+        "total_title": "एकूण काम",
+        "table": {
+          "work": "काम",
+          "date": "तारीख",
+          "status": "स्थिती",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "marked_today": {
+      "title": "आज चिन्हांकित",
+      "page": {
+        "appbar_title": "आज चिन्हांकित",
+        "total_title": "आज एकूण चिन्हांकित",
+        "table": {
+          "name": "नाव",
+          "time": "वेळ",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "slip_printed": {
+      "title": "स्लिप छापली",
+      "page": {
+        "appbar_title": "स्लिप छापली",
+        "total_title": "एकूण छापली",
+        "table": {
+          "name": "नाव",
+          "date": "तारीख",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "visited_voter": {
+      "title": "भेट दिलेले मतदार",
+      "page": {
+        "appbar_title": "भेट दिलेले मतदार",
+        "total_title": "एकूण भेट",
+        "table": {
+          "name": "नाव",
+          "address": "पत्ता",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "pending_work": {
+      "title": "बाकी काम",
+      "page": {
+        "appbar_title": "बाकी काम",
+        "total_title": "एकूण बाकी",
+        "table": {
+          "work": "काम",
+          "date": "तारीख",
+          "not_found": "सापडला नाही"
+        }
+      }
+    },
+    "history": {
+      "title": "इतिहास",
+      "page": {
+        "appbar_title": "इतिहास",
+        "search_placeholder": "इतिहास शोधा",
+        "table": {
+          "activity": "क्रिया",
+          "date": "तारीख",
+          "time": "वेळ",
+          "not_found": "सापडला नाही"
+        }
+      }
+    }
+  },
+  "help_page": {
+    "appbar_title": "मदत",
+    "how_to_use": {
+      "title": "कसे वापरावे",
+      "page": {
+        "appbar_title": "कसे वापरावे",
+        "description": "हे अॅप टप्प्याटप्प्याने कसे वापरावे ते शिका"
+      }
+    },
+    "video_tutorial": {
+      "title": "व्हिडिओ ट्यूटोरियल",
+      "page": {
+        "appbar_title": "व्हिडिओ ट्यूटोरियल",
+        "watch_video": "व्हिडिओ पहा"
+      }
+    },
+    "faq": {
+      "title": "वारंवार प्रश्न",
+      "page": {
+        "appbar_title": "वारंवार प्रश्न",
+        "search_placeholder": "प्रश्न शोधा",
+        "not_found": "सापडला नाही"
+      }
+    },
+    "contact_support": {
+      "title": "मदत संपर्क",
+      "page": {
+        "appbar_title": "मदत संपर्क",
+        "call": "कॉल करा",
+        "whatsapp": "व्हाट्सएप",
+        "email": "ईमेल"
+      }
+    },
+    "feedback": {
+      "title": "अभिप्राय",
+      "page": {
+        "appbar_title": "अभिप्राय",
+        "placeholder": "तुमचा अभिप्राय लिहा",
+        "button": "पाठवा"
+      }
+    },
+    "about_app": {
+      "title": "अॅप बद्दल",
+      "page": {
+        "appbar_title": "अॅप बद्दल",
+        "version": "व्हर्जन"
+      }
+    },
+    "privacy_policy": {
+      "title": "गोपनीयता धोरण",
+      "page": {
+        "appbar_title": "गोपनीयता धोरण"
+      }
+    },
+    "terms": {
+      "title": "नियम व अटी",
+      "page": {
+        "appbar_title": "नियम व अटी"
+      }
+    }
+  }
+}

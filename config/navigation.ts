@@ -93,6 +93,7 @@ export const navigation: NavGroup[] = [
       // { title: "Support Desk", href: "/dashboard/support-desk", icon: Headphones },
     ],
   },
+  
   {
     label: "Application",
     items: [
@@ -112,8 +113,11 @@ export const navigation: NavGroup[] = [
             { title: "Application Master", href: "/app/client-management/application-master" },
             { title: "Data Upload Master", href: "/app/client-management/data-uploads" },
             { title: "QR Code Generator", href: "/app/client-management/qr-code-generator" },
+            { title: "Language Settings", href: "/app/settings/language-editor" },
           ],
         },
+
+     
 
         {
           title: "Client Operations",

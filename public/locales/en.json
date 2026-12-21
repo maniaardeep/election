@@ -1,0 +1,657 @@
+{
+  "home_page": {
+    "search_box": {
+      "placeholder": "Enter EPIC / Voter name",
+      "button": "Search"
+    },
+    "headline": {
+      "title": "Quick Search",
+      "sub_title": "Explore voter services",
+      "badge": "Explore All"
+    },
+    "voter_search": {
+      "title": "Voter Search",
+      "sub_title": "Search voter details",
+      "page": {
+        "appbar_title": "Voter Search",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "sr_no_wise": {
+      "title": "Sr. No. Wise",
+      "sub_title": "Search by serial number",
+      "page": {
+        "appbar_title": "Sr. No. Wise",
+        "search_placeholder": "Enter Sr No",
+        "total_title": "Total",
+        "from": "From",
+        "to": "To",
+        "button": "Search",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "alphabetical": {
+      "title": "Alphabetical",
+      "sub_title": "Search A to Z",
+      "page": {
+        "appbar_title": "Alphabetical",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "society_wise": {
+      "title": "Society Wise",
+      "sub_title": "Search by society",
+      "page": {
+        "appbar_title": "Society Wise",
+        "search_placeholder": "Search society",
+        "total_title": "Total Society",
+        "table": {
+          "society_name": "Society Name",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "surname_wise": {
+      "title": "Surname Wise",
+      "sub_title": "Search by surname",
+      "page": {
+        "appbar_title": "Surname Wise",
+        "search_placeholder": "Search surname",
+        "total_title": "Total Surname",
+        "table": {
+          "surname": "Surname",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "age_wise": {
+      "title": "Age Wise",
+      "sub_title": "Search by age",
+      "page": {
+        "appbar_title": "Age Wise",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "from_age": "From Age",
+        "to_age": "To Age",
+        "button": "Search",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "voter_slip": {
+      "title": "Voter Slip",
+      "sub_title": "Print voter slip",
+      "page": {
+        "appbar_title": "Voter Slip",
+        "search_placeholder": "Search voter for slip",
+        "total_title": "Total",
+        "print": "Print",
+        "share": "Share",
+        "download": "Download",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "mark_voter": {
+      "title": "Mark Voter",
+      "sub_title": "Mark voted voter",
+      "page": {
+        "appbar_title": "Mark Voter",
+        "search_placeholder": "Search voter",
+        "total_title": "Total Marked",
+        "marked": "Marked",
+        "unmarked": "Unmarked",
+        "button": "Mark Done",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    }
+  },
+  "navbar": {
+    "home": "Home",
+    "reports": "Reports",
+    "analysis": "Analysis",
+    "activity": "Activity",
+    "help": "Help"
+  },
+  "reports_page": {
+    "appbar_title": "Reports",
+    "by_booth_address": {
+      "title": "By Booth Address",
+      "page": {
+        "appbar_title": "By Booth Address",
+        "search_placeholder": "Search booth",
+        "total_title": "Total",
+        "table": {
+          "booth_name": "Booth Name",
+          "address": "Address",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_alphabetical_list": {
+      "title": "By Alphabetical List",
+      "page": {
+        "appbar_title": "By Alphabetical List",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "table": {
+          "part_no": "Part No",
+          "sr_no": "Sr No",
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_surname": {
+      "title": "By Surname",
+      "page": {
+        "appbar_title": "By Surname",
+        "search_placeholder": "Search surname",
+        "total_title": "Total",
+        "table": {
+          "surname": "Surname",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_address": {
+      "title": "By Address",
+      "page": {
+        "appbar_title": "By Address",
+        "search_placeholder": "Search address",
+        "total_title": "Total",
+        "table": {
+          "address": "Address",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_age": {
+      "title": "By Age",
+      "page": {
+        "appbar_title": "By Age",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "from_age": "From Age",
+        "to_age": "To Age",
+        "table": {
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_village": {
+      "title": "By Village",
+      "page": {
+        "appbar_title": "By Village",
+        "search_placeholder": "Search village",
+        "total_title": "Total",
+        "table": {
+          "village": "Village",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_gender": {
+      "title": "By Gender",
+      "page": {
+        "appbar_title": "By Gender",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other",
+        "table": {
+          "name": "Name",
+          "age": "Age",
+          "gender": "Gender",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_repeated_names": {
+      "title": "By Repeated Names",
+      "page": {
+        "appbar_title": "By Repeated Names",
+        "search_placeholder": "Search name",
+        "total_title": "Total",
+        "table": {
+          "name": "Name",
+          "count": "Count",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_colour_code": {
+      "title": "By Colour Code",
+      "page": {
+        "appbar_title": "By Colour Code",
+        "search_placeholder": "Search colour",
+        "total_title": "Total",
+        "table": {
+          "colour": "Colour",
+          "name": "Name",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_mobile_no": {
+      "title": "By Mobile No",
+      "page": {
+        "appbar_title": "By Mobile No",
+        "search_placeholder": "Search mobile no",
+        "total_title": "Total",
+        "table": {
+          "name": "Name",
+          "mobile_no": "Mobile No",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_voter_slip": {
+      "title": "By Voter Slip",
+      "page": {
+        "appbar_title": "By Voter Slip",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "printed": "Printed",
+        "not_printed": "Not Printed",
+        "table": {
+          "name": "Name",
+          "sr_no": "Sr No",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_language": {
+      "title": "By Language",
+      "page": {
+        "appbar_title": "By Language",
+        "search_placeholder": "Search language",
+        "total_title": "Total",
+        "table": {
+          "language": "Language",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_education": {
+      "title": "By Education",
+      "page": {
+        "appbar_title": "By Education",
+        "search_placeholder": "Search education",
+        "total_title": "Total",
+        "table": {
+          "education": "Education",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_profession": {
+      "title": "By Profession",
+      "page": {
+        "appbar_title": "By Profession",
+        "search_placeholder": "Search profession",
+        "total_title": "Total",
+        "table": {
+          "profession": "Profession",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_house_owner": {
+      "title": "By House Owner",
+      "page": {
+        "appbar_title": "By House Owner",
+        "search_placeholder": "Search house owner",
+        "total_title": "Total",
+        "table": {
+          "house_no": "House No",
+          "owner_name": "Owner Name",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_marked_voter": {
+      "title": "By Marked Voter",
+      "page": {
+        "appbar_title": "By Marked Voter",
+        "search_placeholder": "Search voter",
+        "total_title": "Total Marked",
+        "table": {
+          "name": "Name",
+          "sr_no": "Sr No",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_shifted_voter": {
+      "title": "By Shifted Voter",
+      "page": {
+        "appbar_title": "By Shifted Voter",
+        "search_placeholder": "Search voter",
+        "total_title": "Total Shifted",
+        "table": {
+          "name": "Name",
+          "sr_no": "Sr No",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_dead_voter": {
+      "title": "By Dead Voter",
+      "page": {
+        "appbar_title": "By Dead Voter",
+        "search_placeholder": "Search voter",
+        "total_title": "Total Dead",
+        "table": {
+          "name": "Name",
+          "sr_no": "Sr No",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_voting_status": {
+      "title": "By Voting Status",
+      "page": {
+        "appbar_title": "By Voting Status",
+        "search_placeholder": "Search voter",
+        "total_title": "Total",
+        "voted": "Voted",
+        "not_voted": "Not Voted",
+        "table": {
+          "name": "Name",
+          "status": "Status",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "by_work_report": {
+      "title": "By Work Report",
+      "page": {
+        "appbar_title": "By Work Report",
+        "search_placeholder": "Search work",
+        "total_title": "Total Work",
+        "table": {
+          "work": "Work",
+          "date": "Date",
+          "status": "Status",
+          "not_found": "Not Found"
+        }
+      }
+    }
+  },
+  "analysis_page": {
+    "appbar_title": "Analysis",
+    "total_voter": {
+      "title": "Total Voters",
+      "page": {
+        "appbar_title": "Total Voters",
+        "total_title": "Total",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      }
+    },
+    "gender_wise": {
+      "title": "Gender Wise",
+      "page": {
+        "appbar_title": "Gender Wise Analysis",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      }
+    },
+    "age_group_wise": {
+      "title": "Age Group Wise",
+      "page": {
+        "appbar_title": "Age Group Wise",
+        "age_18_25": "18-25",
+        "age_26_40": "26-40",
+        "age_41_60": "41-60",
+        "age_60_plus": "60+"
+      }
+    },
+    "booth_wise": {
+      "title": "Booth Wise",
+      "page": {
+        "appbar_title": "Booth Wise Analysis",
+        "search_placeholder": "Search booth",
+        "table": {
+          "booth_name": "Booth Name",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "society_wise": {
+      "title": "Society Wise",
+      "page": {
+        "appbar_title": "Society Wise Analysis",
+        "search_placeholder": "Search society",
+        "table": {
+          "society_name": "Society Name",
+          "total_voter": "Total Voter",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "voting_percentage": {
+      "title": "Voting Percentage",
+      "page": {
+        "appbar_title": "Voting Percentage",
+        "voted": "Voted",
+        "not_voted": "Not Voted",
+        "percentage": "Percentage"
+      }
+    },
+    "marked_voter": {
+      "title": "Marked Voter",
+      "page": {
+        "appbar_title": "Marked Voter Analysis",
+        "marked": "Marked",
+        "unmarked": "Unmarked"
+      }
+    },
+    "new_voter": {
+      "title": "New Voter",
+      "page": {
+        "appbar_title": "New Voter",
+        "total_title": "Total New Voter",
+        "table": {
+          "name": "Name",
+          "age": "Age",
+          "not_found": "Not Found"
+        }
+      }
+    }
+  },
+  "activity_page": {
+    "appbar_title": "Activity",
+    "my_work": {
+      "title": "My Work",
+      "page": {
+        "appbar_title": "My Work",
+        "total_title": "Total Work",
+        "table": {
+          "work": "Work",
+          "date": "Date",
+          "status": "Status",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "marked_today": {
+      "title": "Marked Today",
+      "page": {
+        "appbar_title": "Marked Today",
+        "total_title": "Total Marked Today",
+        "table": {
+          "name": "Name",
+          "time": "Time",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "slip_printed": {
+      "title": "Slip Printed",
+      "page": {
+        "appbar_title": "Slip Printed",
+        "total_title": "Total Printed",
+        "table": {
+          "name": "Name",
+          "date": "Date",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "visited_voter": {
+      "title": "Visited Voter",
+      "page": {
+        "appbar_title": "Visited Voter",
+        "total_title": "Total Visited",
+        "table": {
+          "name": "Name",
+          "address": "Address",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "pending_work": {
+      "title": "Pending Work",
+      "page": {
+        "appbar_title": "Pending Work",
+        "total_title": "Total Pending",
+        "table": {
+          "work": "Work",
+          "date": "Date",
+          "not_found": "Not Found"
+        }
+      }
+    },
+    "history": {
+      "title": "History",
+      "page": {
+        "appbar_title": "History",
+        "search_placeholder": "Search history",
+        "table": {
+          "activity": "Activity",
+          "date": "Date",
+          "time": "Time",
+          "not_found": "Not Found"
+        }
+      }
+    }
+  },
+  "help_page": {
+    "appbar_title": "Help",
+    "how_to_use": {
+      "title": "How To Use",
+      "page": {
+        "appbar_title": "How To Use",
+        "description": "Learn how to use this app step by step"
+      }
+    },
+    "video_tutorial": {
+      "title": "Video Tutorial",
+      "page": {
+        "appbar_title": "Video Tutorial",
+        "watch_video": "Watch Video"
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "page": {
+        "appbar_title": "FAQ",
+        "search_placeholder": "Search question",
+        "not_found": "Not Found"
+      }
+    },
+    "contact_support": {
+      "title": "Contact Support",
+      "page": {
+        "appbar_title": "Contact Support",
+        "call": "Call",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
+      }
+    },
+    "feedback": {
+      "title": "Feedback",
+      "page": {
+        "appbar_title": "Feedback",
+        "placeholder": "Write your feedback",
+        "button": "Submit"
+      }
+    },
+    "about_app": {
+      "title": "About App",
+      "page": {
+        "appbar_title": "About App",
+        "version": "Version"
+      }
+    },
+    "privacy_policy": {
+      "title": "Privacy Policy",
+      "page": {
+        "appbar_title": "Privacy Policy"
+      }
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "page": {
+        "appbar_title": "Terms & Conditions"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "home_page": {
+    "search_box": { "placeholder": "EPIC / मतदाता का नाम डालें", "button": "खोजें" },
+    "headline": { "title": "त्वरित खोज", "sub_title": "मतदाता सेवाएं देखें", "badge": "सभी देखें" },
+    "voter_search": { "title": "मतदाता खोज", "sub_title": "मतदाता की जानकारी खोजें", "page": { "appbar_title": "मतदाता खोज", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "sr_no_wise": { "title": "क्रमांक अनुसार", "sub_title": "क्रमांक से खोजें", "page": { "appbar_title": "क्रमांक अनुसार", "search_placeholder": "क्रमांक डालें", "total_title": "कुल", "from": "से", "to": "तक", "button": "खोजें", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "alphabetical": { "title": "अ-ब-क-ड अनुसार", "sub_title": "अ से ज्ञ तक खोजें", "page": { "appbar_title": "अ-ब-क-ड अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "society_wise": { "title": "सोसायटी अनुसार", "sub_title": "सोसायटी से खोजें", "page": { "appbar_title": "सोसायटी अनुसार", "search_placeholder": "सोसायटी खोजें", "total_title": "कुल सोसायटी", "table": { "society_name": "सोसायटी का नाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "surname_wise": { "title": "उपनाम अनुसार", "sub_title": "उपनाम से खोजें", "page": { "appbar_title": "उपनाम अनुसार", "search_placeholder": "उपनाम खोजें", "total_title": "कुल उपनाम", "table": { "surname": "उपनाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "age_wise": { "title": "उम्र अनुसार", "sub_title": "उम्र से खोजें", "page": { "appbar_title": "उम्र अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "from_age": "उम्र से", "to_age": "उम्र तक", "button": "खोजें", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "voter_slip": { "title": "मतदाता स्लिप", "sub_title": "मतदाता स्लिप छापें", "page": { "appbar_title": "मतदाता स्लिप", "search_placeholder": "स्लिप के लिए मतदाता खोजें", "total_title": "कुल", "print": "छापें", "share": "भेजें", "download": "डाउनलोड", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "mark_voter": { "title": "मतदाता चिन्हित करें", "sub_title": "वोट दिया चिन्हित करें", "page": { "appbar_title": "मतदाता चिन्हित करें", "search_placeholder": "मतदाता खोजें", "total_title": "कुल चिन्हित", "marked": "चिन्हित", "unmarked": "बिना चिन्हित", "button": "हो गया", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } }
+  },
+  "navbar": { "home": "मुख्य पृष्ठ", "reports": "रिपोर्ट", "analysis": "विश्लेषण", "activity": "गतिविधि", "help": "मदद" },
+  "reports_page": {
+    "appbar_title": "रिपोर्ट",
+    "by_booth_address": { "title": "बूथ पते अनुसार", "page": { "appbar_title": "बूथ पते अनुसार", "search_placeholder": "बूथ खोजें", "total_title": "कुल", "table": { "booth_name": "बूथ का नाम", "address": "पता", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_alphabetical_list": { "title": "वर्णमाला सूची अनुसार", "page": { "appbar_title": "वर्णमाला सूची अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "table": { "part_no": "भाग क्र.", "sr_no": "क्रमांक", "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "by_surname": { "title": "उपनाम अनुसार", "page": { "appbar_title": "उपनाम अनुसार", "search_placeholder": "उपनाम खोजें", "total_title": "कुल", "table": { "surname": "उपनाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_address": { "title": "पते अनुसार", "page": { "appbar_title": "पते अनुसार", "search_placeholder": "पता खोजें", "total_title": "कुल", "table": { "address": "पता", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_age": { "title": "उम्र अनुसार", "page": { "appbar_title": "उम्र अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "from_age": "उम्र से", "to_age": "उम्र तक", "table": { "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } },
+    "by_village": { "title": "गाँव अनुसार", "page": { "appbar_title": "गाँव अनुसार", "search_placeholder": "गाँव खोजें", "total_title": "कुल", "table": { "village": "गाँव", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_gender": { "title": "लिंग अनुसार", "page": { "appbar_title": "लिंग अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "male": "पुरुष", "female": "महिला", "other": "अन्य", "table": { "name": "नाम", "age": "उम्र", "gender": "लिंग", "not_found": "नहीं मिला" } } },
+    "by_repeated_names": { "title": "दोहराए नाम अनुसार", "page": { "appbar_title": "दोहराए नाम अनुसार", "search_placeholder": "नाम खोजें", "total_title": "कुल", "table": { "name": "नाम", "count": "संख्या", "not_found": "नहीं मिला" } } },
+    "by_colour_code": { "title": "रंग कोड अनुसार", "page": { "appbar_title": "रंग कोड अनुसार", "search_placeholder": "रंग खोजें", "total_title": "कुल", "table": { "colour": "रंग", "name": "नाम", "not_found": "नहीं मिला" } } },
+    "by_mobile_no": { "title": "मोबाइल नंबर अनुसार", "page": { "appbar_title": "मोबाइल नंबर अनुसार", "search_placeholder": "मोबाइल नंबर खोजें", "total_title": "कुल", "table": { "name": "नाम", "mobile_no": "मोबाइल नंबर", "not_found": "नहीं मिला" } } },
+    "by_voter_slip": { "title": "मतदाता स्लिप अनुसार", "page": { "appbar_title": "मतदाता स्लिप अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "printed": "छपा हुआ", "not_printed": "नहीं छपा", "table": { "name": "नाम", "sr_no": "क्रमांक", "not_found": "नहीं मिला" } } },
+    "by_language": { "title": "भाषा अनुसार", "page": { "appbar_title": "भाषा अनुसार", "search_placeholder": "भाषा खोजें", "total_title": "कुल", "table": { "language": "भाषा", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_education": { "title": "शिक्षा अनुसार", "page": { "appbar_title": "शिक्षा अनुसार", "search_placeholder": "शिक्षा खोजें", "total_title": "कुल", "table": { "education": "शिक्षा", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_profession": { "title": "पेशे अनुसार", "page": { "appbar_title": "पेशे अनुसार", "search_placeholder": "पेशा खोजें", "total_title": "कुल", "table": { "profession": "पेशा", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_house_owner": { "title": "मकान मालिक अनुसार", "page": { "appbar_title": "मकान मालिक अनुसार", "search_placeholder": "मकान मालिक खोजें", "total_title": "कुल", "table": { "house_no": "मकान क्र.", "owner_name": "मालिक का नाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "by_marked_voter": { "title": "चिन्हित मतदाता अनुसार", "page": { "appbar_title": "चिन्हित मतदाता अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल चिन्हित", "table": { "name": "नाम", "sr_no": "क्रमांक", "not_found": "नहीं मिला" } } },
+    "by_shifted_voter": { "title": "स्थानांतरित मतदाता अनुसार", "page": { "appbar_title": "स्थानांतरित मतदाता अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल स्थानांतरित", "table": { "name": "नाम", "sr_no": "क्रमांक", "not_found": "नहीं मिला" } } },
+    "by_dead_voter": { "title": "मृत मतदाता अनुसार", "page": { "appbar_title": "मृत मतदाता अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल मृत", "table": { "name": "नाम", "sr_no": "क्रमांक", "not_found": "नहीं मिला" } } },
+    "by_voting_status": { "title": "मतदान स्थिति अनुसार", "page": { "appbar_title": "मतदान स्थिति अनुसार", "search_placeholder": "मतदाता खोजें", "total_title": "कुल", "voted": "वोट दिया", "not_voted": "वोट नहीं दिया", "table": { "name": "नाम", "status": "स्थिति", "not_found": "नहीं मिला" } } },
+    "by_work_report": { "title": "कार्य रिपोर्ट अनुसार", "page": { "appbar_title": "कार्य रिपोर्ट अनुसार", "search_placeholder": "कार्य खोजें", "total_title": "कुल कार्य", "table": { "work": "कार्य", "date": "तारीख", "status": "स्थिति", "not_found": "नहीं मिला" } } }
+  },
+  "analysis_page": {
+    "appbar_title": "विश्लेषण",
+    "total_voter": { "title": "कुल मतदाता", "page": { "appbar_title": "कुल मतदाता", "total_title": "कुल", "male": "पुरुष", "female": "महिला", "other": "अन्य" } },
+    "gender_wise": { "title": "लिंग अनुसार", "page": { "appbar_title": "लिंग अनुसार विश्लेषण", "male": "पुरुष", "female": "महिला", "other": "अन्य" } },
+    "age_group_wise": { "title": "उम्र समूह अनुसार", "page": { "appbar_title": "उम्र समूह अनुसार", "age_18_25": "18-25", "age_26_40": "26-40", "age_41_60": "41-60", "age_60_plus": "60+" } },
+    "booth_wise": { "title": "बूथ अनुसार", "page": { "appbar_title": "बूथ अनुसार विश्लेषण", "search_placeholder": "बूथ खोजें", "table": { "booth_name": "बूथ का नाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "society_wise": { "title": "सोसायटी अनुसार", "page": { "appbar_title": "सोसायटी अनुसार विश्लेषण", "search_placeholder": "सोसायटी खोजें", "table": { "society_name": "सोसायटी का नाम", "total_voter": "कुल मतदाता", "not_found": "नहीं मिला" } } },
+    "voting_percentage": { "title": "मतदान प्रतिशत", "page": { "appbar_title": "मतदान प्रतिशत", "voted": "वोट दिया", "not_voted": "वोट नहीं दिया", "percentage": "प्रतिशत" } },
+    "marked_voter": { "title": "चिन्हित मतदाता", "page": { "appbar_title": "चिन्हित मतदाता विश्लेषण", "marked": "चिन्हित", "unmarked": "बिना चिन्हित" } },
+    "new_voter": { "title": "नए मतदाता", "page": { "appbar_title": "नए मतदाता", "total_title": "कुल नए मतदाता", "table": { "name": "नाम", "age": "उम्र", "not_found": "नहीं मिला" } } }
+  },
+  "activity_page": {
+    "appbar_title": "गतिविधि",
+    "my_work": { "title": "मेरा कार्य", "page": { "appbar_title": "मेरा कार्य", "total_title": "कुल कार्य", "table": { "work": "कार्य", "date": "तारीख", "status": "स्थिति", "not_found": "नहीं मिला" } } },
+    "marked_today": { "title": "आज चिन्हित", "page": { "appbar_title": "आज चिन्हित", "total_title": "आज कुल चिन्हित", "table": { "name": "नाम", "time": "समय", "not_found": "नहीं मिला" } } },
+    "slip_printed": { "title": "स्लिप छपी", "page": { "appbar_title": "स्लिप छपी", "total_title": "कुल छपी", "table": { "name": "नाम", "date": "तारीख", "not_found": "नहीं मिला" } } },
+    "visited_voter": { "title": "मिले हुए मतदाता", "page": { "appbar_title": "मिले हुए मतदाता", "total_title": "कुल मिले", "table": { "name": "नाम", "address": "पता", "not_found": "नहीं मिला" } } },
+    "pending_work": { "title": "बाकी कार्य", "page": { "appbar_title": "बाकी कार्य", "total_title": "कुल बाकी", "table": { "work": "कार्य", "date": "तारीख", "not_found": "नहीं मिला" } } },
+    "history": { "title": "इतिहास", "page": { "appbar_title": "इतिहास", "search_placeholder": "इतिहास खोजें", "table": { "activity": "गतिविधि", "date": "तारीख", "time": "समय", "not_found": "नहीं मिला" } } }
+  },
+  "help_page": {
+    "appbar_title": "मदद",
+    "how_to_use": { "title": "कैसे उपयोग करें", "page": { "appbar_title": "कैसे उपयोग करें", "description": "इस ऐप को चरण दर चरण उपयोग करना सीखें" } },
+    "video_tutorial": { "title": "वीडियो ट्यूटोरियल", "page": { "appbar_title": "वीडियो ट्यूटोरियल", "watch_video": "वीडियो देखें" } },
+    "faq": { "title": "आम सवाल", "page": { "appbar_title": "आम सवाल", "search_placeholder": "सवाल खोजें", "not_found": "नहीं मिला" } },
+    "contact_support": { "title": "सहायता संपर्क", "page": { "appbar_title": "सहायता संपर्क", "call": "कॉल करें", "whatsapp": "व्हाट्सएप", "email": "ईमेल" } },
+    "feedback": { "title": "सुझाव", "page": { "appbar_title": "सुझाव", "placeholder": "अपना सुझाव लिखें", "button": "भेजें" } },
+    "about_app": { "title": "ऐप के बारे में", "page": { "appbar_title": "ऐप के बारे में", "version": "वर्जन" } },
+    "privacy_policy": { "title": "गोपनीयता नीति", "page": { "appbar_title": "गोपनीयता नीति" } },
+    "terms": { "title": "नियम और शर्तें", "page": { "appbar_title": "नियम और शर्तें" } }
+  }
+}
