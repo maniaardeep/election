@@ -20,7 +20,7 @@ export function LogoMark({ className, showWordmark = true }: LogoMarkProps) {
           className="h-auto w-9 dark:hidden"
         />
         <Image
-          src="/smiti/brand/datadropx-icon-white.png"
+          src="/smiti/brand/datadropx-icon-color.png"
           alt=""
           width={36}
           height={33}
