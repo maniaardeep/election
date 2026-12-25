@@ -189,7 +189,8 @@ export default function EditElectionBannerPage() {
 
       const response = await fetch(
         `${API_URL.replace(/\/$/, "")}/api/client/detail.php?id=${encodeURIComponent(id)}`,
-        { cache: "no-store" }
+        {
+          credentials: "include", cache: "no-store" }
       );
 
       const result: DetailResponse = await response.json();
@@ -364,6 +365,7 @@ export default function EditElectionBannerPage() {
       const response = await fetch(
         `${API_URL.replace(/\/$/, "")}/api/client/update.php`,
         {
+          credentials: "include",
           method: "POST",
           body: formData,
         }

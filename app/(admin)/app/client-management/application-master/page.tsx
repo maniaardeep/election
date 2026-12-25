@@ -50,7 +50,9 @@ import {
   FileCheck,
   RotateCcw,
   Info,
-  Upload
+  Upload,
+  Users,
+  Save
 } from "lucide-react";
 
 
@@ -71,9 +73,11 @@ const BUILDER_API_URL = (
 ).replace(/\/+$/, "");
 
 
-const APPLICATION_API_URL = (
-  process.env.NEXT_PUBLIC_PHP_API_URL+"/api/applications" || ""
+const PHP_API_BASE = (
+  process.env.NEXT_PUBLIC_PHP_API_URL ||
+  "https://zenithtechnologyservices.com/smiti-software"
 ).replace(/\/+$/, "");
+const APPLICATION_API_URL = `${PHP_API_BASE}/api/applications`;
 
 
 
@@ -208,6 +212,54 @@ interface UploadAPKResult {
   version: string;
   build_id: string;
 }
+
+interface AppSettings {
+  application_id: number;
+  home: number;
+  login: number;
+  database_access: number;
+  photo: number;
+  search: number;
+  report: number;
+  geotag: number;
+  ocr: number;
+  sync: number;
+  force_update: number;
+  maintenance_mode: number;
+  minimum_version: string | null;
+  update_message: string | null;
+  maintenance_message: string | null;
+  refercode?: string | null;
+}
+
+interface ClientAppUser {
+  user_name?: string | null;
+  mobile?: string | null;
+  account_status?: number | null;
+  last_block_reason?: string | null;
+  id: number;
+  client_id: number;
+  user_id: number;
+  device_id: string | null;
+  device_name: string | null;
+  app_version: string | null;
+  database_version: string | null;
+  is_active: number;
+  login_count: number;
+  last_login_at: string | null;
+  last_seen_at: string | null;
+}
+
+interface ClientUsersResult {
+  items: ClientAppUser[];
+  pagination: { page: number; limit: number; total: number; total_pages: number };
+}
+
+const defaultAppSettings: AppSettings = {
+  application_id: 0, home: 1, login: 1, database_access: 1, photo: 1,
+  search: 1, report: 1, geotag: 1, ocr: 1, sync: 1, force_update: 0,
+  maintenance_mode: 0, minimum_version: "", update_message: "", maintenance_message: ""
+};
 
 /* =========================================================
    INITIAL DATA
@@ -413,6 +465,21 @@ export default function ApplicationMasterPage() {
   const [notification, setNotification] =
     useState<NotificationForm>(emptyNotification);
 
+  const [manageApp, setManageApp] = useState<Application | null>(null);
+  const [manageTab, setManageTab] = useState<"settings" | "users">("settings");
+  const [appSettings, setAppSettings] = useState<AppSettings>(defaultAppSettings);
+  const [settingsLoading, setSettingsLoading] = useState(false);
+  const [settingsSaving, setSettingsSaving] = useState(false);
+  const [users, setUsers] = useState<ClientAppUser[]>([]);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [usersSearch, setUsersSearch] = useState("");
+  const [usersPage, setUsersPage] = useState(1);
+  const [usersTotal, setUsersTotal] = useState(0);
+  const [usersTotalPages, setUsersTotalPages] = useState(1);
+  const [newUserId, setNewUserId] = useState("");
+  const [userSaving, setUserSaving] = useState(false);
+  const [manageError, setManageError] = useState("");
+
   const [buildApp, setBuildApp] = useState<Application | null>(null);
   const [historyApp, setHistoryApp] = useState<Application | null>(null);
 
@@ -546,6 +613,7 @@ async function handleManualAPKUpload() {
     const response = await fetch(
       `${APPLICATION_API_URL}/upload-apk.php`,
       {
+          credentials: "include",
         method: "POST",
         body: formData,
       }
@@ -574,6 +642,122 @@ async function handleManualAPKUpload() {
     setManualUploading(false);
   }
 }
+
+  /* APPLICATION SETTINGS + CLIENT USERS */
+
+  async function openManage(app: Application, tab: "settings" | "users" = "settings") {
+    setManageApp(app);
+    setManageTab(tab);
+    setManageError("");
+    setUsersPage(1);
+    setUsersSearch("");
+    setAppSettings({ ...defaultAppSettings, application_id: app.id });
+    if (tab === "settings") {
+      setSettingsLoading(true);
+      try {
+        const data = await apiRequest<AppSettings>(
+          `${APPLICATION_API_URL}/app-settings.php?application_id=${app.id}`
+        );
+        setAppSettings({ ...defaultAppSettings, ...data, application_id: app.id });
+      } catch (error) {
+        setManageError(error instanceof Error ? error.message : "Unable to load settings.");
+      } finally {
+        setSettingsLoading(false);
+      }
+    } else {
+      await loadClientUsers(app.id, 1, "");
+    }
+  }
+
+  async function loadClientUsers(applicationId: number, page = usersPage, searchText = usersSearch) {
+    setUsersLoading(true);
+    setManageError("");
+    try {
+      const params = new URLSearchParams({
+        application_id: String(applicationId), page: String(page), limit: "25"
+      });
+      if (searchText.trim()) params.set("search", searchText.trim());
+      const result = await apiRequest<ClientUsersResult>(
+        `${APPLICATION_API_URL}/client-users.php?${params.toString()}`
+      );
+      setUsers(result.items || []);
+      setUsersPage(result.pagination?.page || page);
+      setUsersTotal(result.pagination?.total || 0);
+      setUsersTotalPages(result.pagination?.total_pages || 1);
+    } catch (error) {
+      setManageError(error instanceof Error ? error.message : "Unable to load users.");
+    } finally {
+      setUsersLoading(false);
+    }
+  }
+
+  async function saveAppSettings(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!manageApp || settingsSaving) return;
+    setSettingsSaving(true);
+    setManageError("");
+    try {
+      const payload = { ...appSettings, application_id: manageApp.id };
+      await apiRequest<unknown>(`${APPLICATION_API_URL}/app-settings.php`, {
+        method: "POST", headers: JSON_HEADERS, body: JSON.stringify(payload)
+      });
+      alert("Application settings saved successfully.");
+    } catch (error) {
+      setManageError(error instanceof Error ? error.message : "Unable to save settings.");
+    } finally {
+      setSettingsSaving(false);
+    }
+  }
+
+  async function addClientUser(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!manageApp || !/^\d+$/.test(newUserId.trim())) {
+      setManageError("Please enter a valid numeric User ID.");
+      return;
+    }
+    setUserSaving(true);
+    setManageError("");
+    try {
+      await apiRequest<unknown>(`${APPLICATION_API_URL}/client-users.php`, {
+        method: "POST", headers: JSON_HEADERS,
+        body: JSON.stringify({ application_id: manageApp.id, user_id: Number(newUserId), is_active: 1 })
+      });
+      setNewUserId("");
+      await loadClientUsers(manageApp.id, 1, usersSearch);
+    } catch (error) {
+      setManageError(error instanceof Error ? error.message : "Unable to add user.");
+    } finally {
+      setUserSaving(false);
+    }
+  }
+
+  async function toggleClientUser(user: ClientAppUser) {
+    if (!manageApp) return;
+    const nextStatus = Number(user.is_active) === 1 ? 0 : 1;
+    try {
+      await apiRequest<unknown>(`${APPLICATION_API_URL}/client-users.php`, {
+        method: "PATCH", headers: JSON_HEADERS,
+        body: JSON.stringify({ id: user.id, is_active: nextStatus })
+      });
+      setUsers((prev) => prev.map((item) => item.id === user.id ? { ...item, is_active: nextStatus } : item));
+    } catch (error) {
+      setManageError(error instanceof Error ? error.message : "Unable to update user.");
+    }
+  }
+
+  async function deleteClientUser(user: ClientAppUser) {
+    if (!window.confirm(`Delete user ${user.user_id} from this application?`)) return;
+    try {
+      await apiRequest<unknown>(`${APPLICATION_API_URL}/client-users.php?id=${user.id}`, { method: "DELETE" });
+      if (manageApp) await loadClientUsers(manageApp.id, usersPage, usersSearch);
+    } catch (error) {
+      setManageError(error instanceof Error ? error.message : "Unable to delete user.");
+    }
+  }
+
+  function updateAppSetting<K extends keyof AppSettings>(key: K, value: AppSettings[K]) {
+    setAppSettings((prev) => ({ ...prev, [key]: value }));
+  }
 
   /* FILTERING */
 
@@ -993,6 +1177,7 @@ async function buildAPK(e: FormEvent<HTMLFormElement>) {
     const copyResponse = await fetch(
       "https://zenithtechnologyservices.com/smiti-software/api/copy-apk.php",
       {
+          credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1244,6 +1429,9 @@ async function buildAPK(e: FormEvent<HTMLFormElement>) {
   function ApplicationActions({ app }: { app: Application }) {
     return (
       <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant="outline" onClick={() => openManage(app, "settings")}>
+          <Settings2 className="mr-2 h-3.5 w-3.5" /> Manage
+        </Button>
         <Button
           size="sm"
           variant="outline"
@@ -1986,6 +2174,15 @@ async function buildAPK(e: FormEvent<HTMLFormElement>) {
                           onClick={() => openNotification(app)}
                         >
                           <Bell className="h-4 w-4 text-indigo-600" />
+                        </Button>
+
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Manage app settings and users"
+                          onClick={() => openManage(app, "settings")}
+                        >
+                          <Settings2 className="h-4 w-4 text-indigo-600" />
                         </Button>
 
                         <Button
@@ -2812,6 +3009,87 @@ async function buildAPK(e: FormEvent<HTMLFormElement>) {
       {/* =====================================================
           NOTIFICATION MODAL
       ===================================================== */}
+
+      {manageApp && (
+        <Modal onClose={() => setManageApp(null)} wide>
+          <div className="flex items-start justify-between border-b px-5 py-4">
+            <div>
+              <h2 className="text-lg font-bold">Manage Application</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{manageApp.appName} · {manageApp.clientName} · ID #{manageApp.id}</p>
+            </div>
+            <Button size="icon" variant="ghost" onClick={() => setManageApp(null)}><X className="h-4 w-4" /></Button>
+          </div>
+
+          <div className="flex gap-2 border-b px-5 py-3">
+            <Button size="sm" variant={manageTab === "settings" ? "default" : "outline"} onClick={() => openManage(manageApp, "settings")}>
+              <Settings2 className="mr-2 h-4 w-4" /> Feature Settings
+            </Button>
+            <Button size="sm" variant={manageTab === "users" ? "default" : "outline"} onClick={() => { setManageTab("users"); loadClientUsers(manageApp.id, 1, usersSearch); }}>
+              <Users className="mr-2 h-4 w-4" /> App Users ({usersTotal})
+            </Button>
+          </div>
+
+          {manageError && <div className="mx-5 mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{manageError}</div>}
+
+          {manageTab === "settings" ? (
+            <form onSubmit={saveAppSettings} className="max-h-[70vh] space-y-5 overflow-y-auto p-5">
+              {settingsLoading ? <div className="py-12 text-center text-sm text-muted-foreground"><Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" />Loading settings...</div> : <>
+                <div>
+                  <h3 className="mb-3 text-sm font-bold">Application Features</h3>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {([
+                      ["home", "Home Screen"], ["login", "Login"], ["database_access", "Database"],
+                      ["photo", "Photo"], ["search", "Search"], ["report", "Reports"],
+                      ["geotag", "Geotag"], ["ocr", "OCR"], ["sync", "Data Sync"]
+                    ] as const).map(([key, label]) => (
+                      <label key={key} className="flex cursor-pointer items-center justify-between rounded-lg border p-3 text-sm">
+                        <span className="font-medium">{label}</span>
+                        <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={Number(appSettings[key]) === 1} onChange={(e) => updateAppSetting(key, e.target.checked ? 1 : 0)} />
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="mb-3 text-sm font-bold">Update & Maintenance</h3>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="flex items-center justify-between rounded-lg border p-3 text-sm"><span>Force Update</span><input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={Number(appSettings.force_update) === 1} onChange={(e) => updateAppSetting("force_update", e.target.checked ? 1 : 0)} /></label>
+                    <label className="flex items-center justify-between rounded-lg border p-3 text-sm"><span>Maintenance Mode</span><input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={Number(appSettings.maintenance_mode) === 1} onChange={(e) => updateAppSetting("maintenance_mode", e.target.checked ? 1 : 0)} /></label>
+                    <Field label="Reference Code (app login)"><Input value={appSettings.refercode || ""} maxLength={50} placeholder="DEMO123" onChange={(e) => updateAppSetting("refercode", e.target.value)} /></Field>
+                    <Field label="Minimum App Version"><Input value={appSettings.minimum_version || ""} maxLength={50} placeholder="1.0.0" onChange={(e) => updateAppSetting("minimum_version", e.target.value)} /></Field>
+                    <Field label="Update Message"><Input value={appSettings.update_message || ""} maxLength={5000} placeholder="Please update your application" onChange={(e) => updateAppSetting("update_message", e.target.value)} /></Field>
+                    <div className="sm:col-span-2"><Field label="Maintenance Message"><textarea rows={3} maxLength={5000} value={appSettings.maintenance_message || ""} onChange={(e) => updateAppSetting("maintenance_message", e.target.value)} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" placeholder="Application is temporarily under maintenance." /></Field></div>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-2 border-t pt-4">
+                  <Button type="button" variant="outline" onClick={() => setManageApp(null)}>Close</Button>
+                  <Button type="submit" disabled={settingsSaving}><Save className="mr-2 h-4 w-4" />{settingsSaving ? "Saving..." : "Save Settings"}</Button>
+                </div>
+              </>}
+            </form>
+          ) : (
+            <div className="max-h-[70vh] space-y-4 overflow-y-auto p-5">
+              <form onSubmit={addClientUser} className="flex flex-col gap-2 rounded-xl border bg-muted/20 p-3 sm:flex-row">
+                <div className="flex-1"><label className="mb-1 block text-xs font-semibold">Add Existing User ID</label><Input inputMode="numeric" value={newUserId} onChange={(e) => setNewUserId(e.target.value)} placeholder="Enter user ID" /></div>
+                <div className="flex items-end"><Button type="submit" disabled={userSaving || !newUserId.trim()}><Plus className="mr-2 h-4 w-4" />{userSaving ? "Adding..." : "Add User"}</Button></div>
+              </form>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <Input value={usersSearch} onChange={(e) => setUsersSearch(e.target.value)} placeholder="Search user ID or device..." />
+                <Button variant="outline" onClick={() => loadClientUsers(manageApp.id, 1, usersSearch)}><Search className="mr-2 h-4 w-4" />Search</Button>
+              </div>
+              <div className="flex items-center justify-between text-xs text-muted-foreground"><span>{usersTotal} registered users</span><span>Page {usersPage} of {usersTotalPages}</span></div>
+              {usersLoading ? <div className="py-10 text-center text-sm text-muted-foreground"><Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" />Loading users...</div> : users.length ? (
+                <div className="overflow-x-auto rounded-lg border">
+                  <table className="w-full min-w-[760px] text-left text-xs">
+                    <thead className="bg-muted/50 text-muted-foreground"><tr><th className="p-3">User</th><th className="p-3">Device</th><th className="p-3">App / DB</th><th className="p-3">Last Seen</th><th className="p-3">Logins</th><th className="p-3">Status</th><th className="p-3 text-right">Actions</th></tr></thead>
+                    <tbody>{users.map((user) => <tr key={user.id} className="border-t"><td className="p-3 font-semibold">{user.user_name || `#${user.user_id}`}<div className="mt-1 font-normal text-muted-foreground">{user.mobile || "—"}</div>{user.last_block_reason && <div className="mt-1 font-normal text-rose-600">Blocked: {user.last_block_reason}</div>}</td><td className="p-3"><div>{user.device_name || "Unknown device"}</div><div className="mt-1 max-w-[180px] truncate text-muted-foreground">{user.device_id || "—"}</div></td><td className="p-3">{user.app_version || "—"}<div className="mt-1 text-muted-foreground">DB: {user.database_version || "—"}</div></td><td className="p-3">{user.last_seen_at || "Never"}</td><td className="p-3">{user.login_count}</td><td className="p-3"><span className={`rounded-full px-2 py-1 font-semibold ${Number(user.is_active) === 1 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>{Number(user.is_active) === 1 ? "Active" : "Disabled"}</span></td><td className="p-3"><div className="flex justify-end gap-1"><Button size="sm" variant="outline" onClick={() => toggleClientUser(user)}>{Number(user.is_active) === 1 ? "Disable" : "Enable"}</Button><Button size="icon" variant="ghost" onClick={() => deleteClientUser(user)} title="Remove user"><Trash2 className="h-4 w-4 text-rose-600" /></Button></div></td></tr>)}</tbody>
+                  </table>
+                </div>
+              ) : <div className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">No users found for this application.</div>}
+              <div className="flex justify-end gap-2"><Button size="sm" variant="outline" disabled={usersPage <= 1 || usersLoading} onClick={() => loadClientUsers(manageApp.id, usersPage - 1, usersSearch)}>Previous</Button><Button size="sm" variant="outline" disabled={usersPage >= usersTotalPages || usersLoading} onClick={() => loadClientUsers(manageApp.id, usersPage + 1, usersSearch)}>Next</Button></div>
+            </div>
+          )}
+        </Modal>
+      )}
 
       {notificationApp && (
         <Modal onClose={() => setNotificationApp(null)}>

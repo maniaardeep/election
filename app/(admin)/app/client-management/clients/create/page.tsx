@@ -67,6 +67,7 @@ export default function NewProductPage() {
       const response = await fetch(
         `${API_URL}/api/client/create.php`,
         {
+          credentials: "include",
           method: "POST",
           body: formData,
         }

@@ -114,6 +114,7 @@ export const navigation: NavGroup[] = [
             { title: "Data Upload Master", href: "/app/client-management/data-uploads" },
             { title: "QR Code Generator", href: "/app/client-management/qr-code-generator" },
             { title: "Language Settings", href: "/app/settings/language-editor" },
+            { title: "Custom Notification", href: "/app/settings/notification" },
           ],
         },
 

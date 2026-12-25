@@ -206,6 +206,7 @@ export default function KeyFormDialog({
         const response = await fetch(
           `${API_URL.replace(/\/+$/, "")}/api/keys/detail.php?id=${encodeURIComponent(String(keyId))}`,
           {
+          credentials: "include",
             cache: "no-store",
             signal: controller.signal,
           }
@@ -356,6 +357,7 @@ export default function KeyFormDialog({
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/keys/create.php`,
         {
+          credentials: "include",
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -424,6 +426,7 @@ export default function KeyFormDialog({
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/keys/update.php`,
         {
+          credentials: "include",
           method: "POST",
           headers: {
             "Content-Type": "application/json",

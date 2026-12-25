@@ -1,64 +1,77 @@
-
 "use client";
 
-import { useState } from "react";
-import { Search, UserRound, ShieldCheck, KeyRound, LogIn, Settings, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
-const activities = [
-  { id: 1, user: "Pradeep Admin", role: "Super Admin", action: "Created Client", detail: "ABC Technologies client account created.", time: "10:30 AM", date: "19 Dec 2026", icon: UserRound, type: "Create" },
-  { id: 2, user: "Rahul Sharma", role: "Manager", action: "Login Successful", detail: "User logged in from Mumbai, India.", time: "10:15 AM", date: "19 Dec 2026", icon: LogIn, type: "Login" },
-  { id: 3, user: "Pradeep Admin", role: "Super Admin", action: "API Key Generated", detail: "New API key generated for ABC Technologies.", time: "09:50 AM", date: "19 Dec 2026", icon: KeyRound, type: "Security" },
-  { id: 4, user: "Amit Patel", role: "Manager", action: "Permission Updated", detail: "User permission changed for Data Upload.", time: "09:30 AM", date: "19 Dec 2026", icon: ShieldCheck, type: "Update" },
-  { id: 5, user: "Pradeep Admin", role: "Super Admin", action: "Client Settings Updated", detail: "Client account settings modified.", time: "Yesterday", date: "18 Dec 2026", icon: Settings, type: "Update" },
-  { id: 6, user: "Rahul Sharma", role: "Manager", action: "User Deactivated", detail: "Device user account deactivated.", time: "Yesterday", date: "18 Dec 2026", icon: Trash2, type: "Delete" },
-];
+const API_URL = (process.env.NEXT_PUBLIC_PHP_API_URL || "").replace(/\/+$/, "");
+
+type Log = {
+  id: number;
+  event: string;
+  detail: string | null;
+  app_version: string | null;
+  created_at: string;
+  user_id: number;
+  name: string | null;
+  mobile: string | null;
+  app_name: string | null;
+};
 
 export default function ActivityLogsPage() {
+  const [logs, setLogs] = useState<Log[]>([]);
   const [search, setSearch] = useState("");
-  const [type, setType] = useState("all");
+  const [error, setError] = useState("");
 
-  const filtered = activities.filter((item) => {
-    const match = `${item.user} ${item.action} ${item.detail}`.toLowerCase().includes(search.toLowerCase());
-    return match && (type === "all" || item.type === type);
-  });
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/applications/activity-logs.php`, {
+        credentials: "include",
+        cache: "no-store",
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || "Unable to load logs.");
+      setLogs(json.data || []);
+      setError("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to load logs.");
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 30000);
+    return () => window.clearInterval(timer);
+  }, [load]);
+
+  const filtered = logs.filter((l) =>
+    `${l.name} ${l.mobile} ${l.app_name} ${l.event} ${l.detail}`.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Activity Logs" description="Monitor user activities and administrative actions." />
-
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[["Total Activities", "1,850"], ["Login Activities", "920"], ["Create / Update", "680"], ["Security Events", "250"]].map(([label, value]) => (
-          <Card key={label}><CardContent className="p-5"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-semibold">{value}</p></CardContent></Card>
-        ))}
-      </div>
-
+      <PageHeader title="Activity Logs" description="Live app user tracking (har 30 second mein refresh)." />
       <Card>
         <CardContent className="space-y-4 p-5">
-          <div><h3 className="font-semibold">User Activity Timeline</h3><p className="text-sm text-muted-foreground">Recent administrative and client activities.</p></div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Input placeholder="Search user or activity..." value={search} onChange={(e) => setSearch(e.target.value)} />
-            <select className="h-10 rounded-md border bg-background px-3 text-sm" value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="all">All Activities</option><option value="Login">Login</option><option value="Create">Create</option><option value="Update">Update</option><option value="Delete">Delete</option><option value="Security">Security</option>
-            </select>
-          </div>
-          <div className="space-y-0">
-            {filtered.map((item) => (
-              <div key={item.id} className="relative flex gap-4 border-b py-5 last:border-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><item.icon className="h-5 w-5" /></div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2"><p className="font-semibold">{item.action}</p><Badge variant="secondary">{item.type}</Badge></div>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">{item.user} · {item.role}</p>
+          <Input placeholder="Search name, mobile, app or event..." value={search} onChange={(e) => setSearch(e.target.value)} />
+          {error && <p className="text-sm text-rose-600">{error}</p>}
+          {filtered.map((l) => (
+            <div key={l.id} className="flex flex-wrap items-start justify-between gap-2 border-b py-3 last:border-0">
+              <div>
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold">{l.name || `User #${l.user_id}`}</p>
+                  <Badge variant="secondary">{l.event}</Badge>
                 </div>
-                <div className="shrink-0 text-right text-xs text-muted-foreground">{item.date}<p className="mt-1">{item.time}</p></div>
+                <p className="text-sm text-muted-foreground">
+                  {[l.mobile, l.app_name, l.app_version && `v${l.app_version}`, l.detail].filter(Boolean).join(" · ")}
+                </p>
               </div>
-            ))}
-            {filtered.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">No activities found.</p>}
-          </div>
+              <p className="text-xs text-muted-foreground">{l.created_at}</p>
+            </div>
+          ))}
+          {!error && filtered.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">No activities found.</p>}
         </CardContent>
       </Card>
     </div>

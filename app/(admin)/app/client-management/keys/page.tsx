@@ -154,6 +154,7 @@ export default function KeysListPage() {
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/keys/list.php?${params}`,
         {
+          credentials: "include",
           method: "GET",
           cache: "no-store",
           signal,
@@ -240,6 +241,7 @@ export default function KeysListPage() {
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/keys/delete.php?id=${id}`,
         {
+          credentials: "include",
           method: "GET",
           headers: {
             Accept: "application/json",

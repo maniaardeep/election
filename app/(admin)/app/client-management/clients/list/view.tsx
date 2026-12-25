@@ -210,6 +210,7 @@ export default function ElectionBannersPage() {
         const response = await fetch(
           `${API_URL.replace(/\/+$/, "")}/api/client/list.php?${params}`,
           {
+          credentials: "include",
             method: "GET",
             cache: "no-store",
             signal,
@@ -305,7 +306,8 @@ export default function ElectionBannersPage() {
     try {
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/client/detail.php?id=${id}`,
-        { cache: "no-store" }
+        {
+          credentials: "include", cache: "no-store" }
       );
 
       const result: DetailResponse = await response.json();
@@ -348,6 +350,7 @@ export default function ElectionBannersPage() {
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/client/delete.php?id=${id}`,
         {
+          credentials: "include",
           method: "GET",
           headers: { Accept: "application/json" },
         }
@@ -1253,7 +1256,8 @@ function ClientFormModal({
 
         const response = await fetch(
           `${API_URL.replace(/\/+$/, "")}/api/client/detail.php?id=${encodeURIComponent(String(clientId))}`,
-          { cache: "no-store" }
+          {
+          credentials: "include", cache: "no-store" }
         );
 
         const result: DetailResponse = await response.json();
@@ -1446,6 +1450,7 @@ function ClientFormModal({
       const response = await fetch(
         `${API_URL.replace(/\/+$/, "")}/api/client/${endpoint}`,
         {
+          credentials: "include",
           method: "POST",
           body: formData,
         }

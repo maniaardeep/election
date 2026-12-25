@@ -220,6 +220,7 @@ export default function CreateKeyPage() {
             const response = await fetch(
                 `${API_URL.replace(/\/+$/, "")}/api/keys/create.php`,
                 {
+          credentials: "include",
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
