@@ -67,10 +67,10 @@ const SINGLE_HEADER_ELECTIONS = [
 
 const HEADER_FIELDS = [
   { key: "party_marathi", label: "Party Name (Marathi)", placeholder: "पक्षाचे नाव" },
-  { key: "party_english", label: "Party Name (English)", placeholder: "Party name" },
   { key: "candidate_marathi", label: "Candidate Name (Marathi)", placeholder: "उमेदवाराचे नाव" },
-  { key: "candidate_english", label: "Candidate Name (English)", placeholder: "Candidate name" },
   { key: "symbol_marathi", label: "Symbol Name (Marathi)", placeholder: "निवडणूक चिन्ह" },
+  { key: "party_english", label: "Party Name (English)", placeholder: "Party name" },
+  { key: "candidate_english", label: "Candidate Name (English)", placeholder: "Candidate name" },
   { key: "symbol_english", label: "Symbol Name (English)", placeholder: "Election symbol" },
 ] as const;
 
