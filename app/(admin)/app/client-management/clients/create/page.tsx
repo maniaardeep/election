@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -42,17 +41,14 @@ export default function NewProductPage() {
     "success"
   );
 
-  // Dynamic Header Logic
   const visibleHeaders = !electionType
     ? []
     : singleHeaderElections.includes(electionType)
       ? [1]
       : headers;
 
-  // Submit Form
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setIsSubmitting(true);
     setMessage("");
 
@@ -81,15 +77,12 @@ export default function NewProductPage() {
 
       setMessage(result.message || "Election banner created successfully.");
       setMessageType("success");
-
       form.reset();
       setElectionType("");
 
     } catch (error) {
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong."
+        error instanceof Error ? error.message : "Something went wrong."
       );
       setMessageType("error");
     } finally {
@@ -97,7 +90,6 @@ export default function NewProductPage() {
     }
   };
 
-  // Reset Form
   const handleReset = () => {
     setElectionType("");
     setMessage("");
@@ -105,13 +97,11 @@ export default function NewProductPage() {
 
   return (
     <div className="space-y-6">
-
       <PageHeader
         title="Add Election Client"
         description="Create and manage election banner details, candidates, parties and media."
       />
 
-      {/* API RESPONSE MESSAGE */}
       {message && (
         <div
           className={`rounded-md border p-3 text-sm ${
@@ -124,13 +114,8 @@ export default function NewProductPage() {
         </div>
       )}
 
-      <form
-        onSubmit={handleSubmit}
-        encType="multipart/form-data"
-        className="space-y-6"
-      >
+      <form onSubmit={handleSubmit} encType="multipart/form-data" className="space-y-6">
 
-        {/* BASIC INFORMATION */}
         <Card>
           <CardHeader>
             <CardTitle>Basic Information</CardTitle>
@@ -138,12 +123,8 @@ export default function NewProductPage() {
 
           <CardContent className="grid gap-4 md:grid-cols-3">
 
-            {/* ELECTION TYPE */}
             <div className="space-y-2">
-              <label className="text-sm font-medium">
-                Election Type *
-              </label>
-
+              <label className="text-sm font-medium">Election Type *</label>
               <select
                 name="election_type"
                 value={electionType}
@@ -153,28 +134,16 @@ export default function NewProductPage() {
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               >
                 <option value="">Select Election Type</option>
-
                 {electionTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
+                  <option key={type} value={type}>{type}</option>
                 ))}
               </select>
             </div>
 
-            <Input
-              label="Referral Code"
-              name="referral_code"
-              placeholder="REF123"
-              required
-            />
+            <Input label="Referral Code" name="referral_code" placeholder="REF123" required />
 
-            {/* SLIP STATUS */}
             <div className="space-y-2">
-              <label className="text-sm font-medium">
-                Slip Status *
-              </label>
-
+              <label className="text-sm font-medium">Slip Status *</label>
               <select
                 name="slip_status"
                 required
@@ -182,20 +151,13 @@ export default function NewProductPage() {
                 disabled={isSubmitting}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               >
-                <option value="" disabled>
-                  Select Status
-                </option>
+                <option value="" disabled>Select Status</option>
                 <option value="1">Active</option>
                 <option value="0">Inactive</option>
               </select>
             </div>
 
-            <Input
-              label="Client Name"
-              name="client_name"
-              placeholder="Janseva"
-              required
-            />
+            <Input label="Client Name" name="client_name" placeholder="Janseva" required />
 
             <Input
               label="Banner Media"
@@ -204,118 +166,60 @@ export default function NewProductPage() {
               accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx"
             />
 
+            {/* HOME DESIGN - NEW ADD KIYA */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Home Design *</label>
+              <select
+                name="home_design"
+                required
+                defaultValue=""
+                disabled={isSubmitting}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              >
+                <option value="" disabled>Select Home Design</option>
+                {Array.from({ length: 14 }, (_, i) => i + 1).map((num) => (
+                  <option key={num} value={num}>{num}</option>
+                ))}
+              </select>
+            </div>
+
           </CardContent>
         </Card>
 
-        {/* IMAGE INFORMATION */}
         <Card>
           <CardHeader>
             <CardTitle>Banner Images & Media</CardTitle>
           </CardHeader>
-
           <CardContent className="grid gap-4 md:grid-cols-2">
-
-            <Input
-              label="Flash Screen Image"
-              name="flash_image"
-              type="file"
-              accept="image/*"
-              required
-            />
-
-            <Input
-              label="Home Images"
-              name="home_images[]"
-              type="file"
-              accept="image/*"
-              multiple
-              required
-            />
-
-            <Input
-              label="Slip Symbol"
-              name="slip_symbol"
-              type="file"
-              accept="image/*"
-            />
-
+            <Input label="Flash Screen Image" name="flash_image" type="file" accept="image/*" required />
+            <Input label="Home Images" name="home_images[]" type="file" accept="image/*" multiple required />
+            <Input label="Slip Symbol" name="slip_symbol" type="file" accept="image/*" />
           </CardContent>
         </Card>
 
-        {/* DYNAMIC HEADER SECTIONS */}
         {visibleHeaders.map((header) => (
           <Card key={header}>
             <CardHeader>
               <CardTitle>Header {header}</CardTitle>
             </CardHeader>
-
             <CardContent className="grid gap-4 md:grid-cols-2">
-
-              <Input
-                label="Party Name (Marathi)"
-                name={`party_marathi_${header}`}
-                placeholder="पक्षाचे नाव"
-                disabled={isSubmitting}
-              />
-
-              <Input
-                label="Party Name (English)"
-                name={`party_english_${header}`}
-                placeholder="Party name"
-                disabled={isSubmitting}
-              />
-
-              <Input
-                label="Candidate Name (Marathi)"
-                name={`candidate_marathi_${header}`}
-                placeholder="उमेदवाराचे नाव"
-                disabled={isSubmitting}
-              />
-
-              <Input
-                label="Candidate Name (English)"
-                name={`candidate_english_${header}`}
-                placeholder="Candidate name"
-                disabled={isSubmitting}
-              />
-
-              <Input
-                label="Election Symbol (Marathi)"
-                name={`symbol_marathi_${header}`}
-                placeholder="निवडणूक चिन्ह"
-                disabled={isSubmitting}
-              />
-
-              <Input
-                label="Election Symbol (English)"
-                name={`symbol_english_${header}`}
-                placeholder="Election symbol"
-                disabled={isSubmitting}
-              />
-
+              <Input label="Party Name (Marathi)" name={`party_marathi_${header}`} placeholder="पक्षाचे नाव" disabled={isSubmitting} />
+              <Input label="Party Name (English)" name={`party_english_${header}`} placeholder="Party name" disabled={isSubmitting} />
+              <Input label="Candidate Name (Marathi)" name={`candidate_marathi_${header}`} placeholder="उमेदवाराचे नाव" disabled={isSubmitting} />
+              <Input label="Candidate Name (English)" name={`candidate_english_${header}`} placeholder="Candidate name" disabled={isSubmitting} />
+              <Input label="Election Symbol (Marathi)" name={`symbol_marathi_${header}`} placeholder="निवडणूक चिन्ह" disabled={isSubmitting} />
+              <Input label="Election Symbol (English)" name={`symbol_english_${header}`} placeholder="Election symbol" disabled={isSubmitting} />
             </CardContent>
           </Card>
         ))}
 
-        {/* ACTION BUTTONS */}
         <div className="flex justify-end gap-3">
-
-          <Button
-            type="reset"
-            variant="outline"
-            disabled={isSubmitting}
-            onClick={handleReset}
-          >
+          <Button type="reset" variant="outline" disabled={isSubmitting} onClick={handleReset}>
             Reset
           </Button>
-
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-          >
+          <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Saving..." : "Save Banner"}
           </Button>
-
         </div>
 
       </form>
