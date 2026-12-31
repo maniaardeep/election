@@ -63,7 +63,7 @@ jobs:
 
             IMAGE="ghcr.io/maniaardeep/election:${{ github.sha }}"
 
-            docker pull "$IMAGE"
+            docker pull "$IMAGE"xxx
 
             if [ -z "$PDF_API_KEY" ]; then
               echo "ERROR: PDF_API_KEY is missing"
