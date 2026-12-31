@@ -51,10 +51,13 @@ jobs:
       # Deploy on VPS
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1
+        env:
+          PDF_API_KEY: ${{ secrets.PDF_API_KEY }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          envs: PDF_API_KEY
           script: |
             set -e
 
@@ -62,12 +65,19 @@ jobs:
 
             docker pull "$IMAGE"
 
+            if [ -z "$PDF_API_KEY" ]; then
+              echo "ERROR: PDF_API_KEY is missing"
+              exit 1
+            fi
+
             docker rm -f nextjs-app 2>/dev/null || true
 
             docker run -d \
               --name nextjs-app \
               --restart unless-stopped \
               -p 127.0.0.1:3000:3000 \
+              -e PDF_API_URL=https://zenithtechnologyservices.com/pdfaction \
+              -e PDF_API_KEY \
               "$IMAGE"
 
             sleep 5
