@@ -1,7 +1,9 @@
 
 FROM node:24-alpine AS base
 
-# Install dependencies
+# ==============================
+# Dependencies
+# ==============================
 FROM base AS deps
 
 WORKDIR /app
@@ -10,25 +12,30 @@ COPY package.json package-lock.json ./
 
 RUN npm ci
 
-# Build Next.js application
+
+# ==============================
+# Build Next.js Application
+# ==============================
 FROM base AS builder
 
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
-
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# API URL configuration
+# Public API URL - Build Time
 ARG NEXT_PUBLIC_PHP_API_URL
-ENV NEXT_PUBLIC_PHP_API_URL=$NEXT_PUBLIC_PHP_API_URL
+
+ENV NEXT_PUBLIC_PHP_API_URL=${NEXT_PUBLIC_PHP_API_URL}
 
 RUN npm run build
 
 
-# Production image
+# ==============================
+# Production Runner
+# ==============================
 FROM base AS runner
 
 WORKDIR /app
@@ -37,6 +44,9 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+
+# Runtime environment variables
+ENV PDF_API_URL=http://127.0.0.1:8889
 
 RUN addgroup --system --gid 1001 nodejs
 
