@@ -97,7 +97,7 @@ export const navigation: NavGroup[] = [
   {
     label: "Application",
     items: [
-      // { title: "Calendar", href: "/app/calendar", icon: Calendar },
+       
       // { title: "Chat", href: "/app/chat", icon: MessageSquare },
       
         {
@@ -177,6 +177,8 @@ export const navigation: NavGroup[] = [
             { title: "Message History", href: "/app/communication/history" },
           ],
         },
+
+        { title: "PDF Parse", href: "/app/client-management/pdf-parser", icon: Puzzle },
 
 
       // {
