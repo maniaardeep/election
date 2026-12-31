@@ -1,4 +1,3 @@
-
 FROM node:24-alpine AS base
 
 # ==============================
@@ -11,7 +10,6 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 RUN npm ci
-
 
 # ==============================
 # Build Next.js Application
@@ -32,7 +30,6 @@ ENV NEXT_PUBLIC_PHP_API_URL=${NEXT_PUBLIC_PHP_API_URL}
 
 RUN npm run build
 
-
 # ==============================
 # Production Runner
 # ==============================
@@ -45,13 +42,22 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Runtime environment variables
-ENV PDF_API_URL=http://127.0.0.1:8889
+# ==============================
+# Runtime Environment Variables
+# ==============================
+ENV PDF_API_URL=https://zenithtechnologyservices.com/pdfaction
 
+# PDF_API_KEY is injected at runtime
+
+# ==============================
+# Create User
+# ==============================
 RUN addgroup --system --gid 1001 nodejs
-
 RUN adduser --system --uid 1001 nextjs
 
+# ==============================
+# Copy Build Files
+# ==============================
 COPY --from=builder /app/public ./public
 
 COPY --from=builder --chown=nextjs:nodejs \
